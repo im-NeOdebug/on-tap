@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn thi vấn đáp toàn đồ án — LAN Chat &amp; File Sharing (Linh • Phú • Thiết)</title>
+<style>
+  :root {
+    --bg: #0f141c;
+    --panel: #161d28;
+    --panel2: #1c2534;
+    --border: #2a364a;
+    --text: #e6edf6;
+    --muted: #9aa7ba;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --warn: #d29922;
+    --danger: #f85149;
+    --purple: #bc8cff;
+    --code-bg: #0b0f16;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.6; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+  code { background: rgba(88,166,255,0.12); color: #a5d6ff; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto; font-size: 13px; line-height: 1.5; margin: 10px 0; color: #dce6f2; }
+  a { color: var(--accent); }
+
+  header {
+    background: linear-gradient(135deg, #131c2b 0%, #182336 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 20px 14px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header h1 { margin: 0 0 4px; font-size: 22px; letter-spacing: -0.2px; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel2); color: var(--accent); margin-right: 6px; margin-top: 8px; }
+  .badge.green { color: var(--accent2); }
+  .badge.purple { color: var(--purple); }
+  .badge.warn { color: var(--warn); }
+
+  nav.tabs {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(15, 20, 28, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 12px;
+  }
+  .tabs-inner { max-width: 1120px; margin: 0 auto; display: flex; gap: 4px; overflow-x: auto; }
+  .tab-btn {
+    background: transparent; border: none; color: var(--muted);
+    padding: 13px 16px; cursor: pointer; font-size: 14px; font-weight: 600;
+    border-bottom: 2px solid transparent; white-space: nowrap; transition: .15s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  main { max-width: 1120px; margin: 0 auto; padding: 20px 16px 60px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fade .15s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px 20px; margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 18px; color: #fff; }
+  .card h3 { margin: 14px 0 8px; font-size: 15px; color: var(--accent); }
+  .muted { color: var(--muted); font-size: 13.5px; }
+
+  .grid { display: grid; gap: 12px; }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+  .thread-box {
+    background: var(--panel2); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 12px 14px;
+  }
+  .thread-box.green { border-left-color: var(--accent2); }
+  .thread-box.purple { border-left-color: var(--purple); }
+  .thread-box.warn { border-left-color: var(--warn); }
+  .thread-box.danger { border-left-color: var(--danger); }
+  .thread-box.muted-b { border-left-color: #6e7681; }
+  .thread-box .t-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .thread-box .t-meta { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .thread-box ul { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; }
+
+  .flow-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 10px 0; }
+  .flow-step {
+    flex: 1 1 160px; background: var(--panel2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px; font-size: 13px;
+  }
+  .flow-step .step-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+  .flow-step.lock { border-color: var(--warn); }
+  .flow-step.lock .step-tag { color: var(--warn); }
+  .flow-step.net { border-color: var(--purple); }
+  .flow-step.net .step-tag { color: var(--purple); }
+  .flow-step.ok { border-color: var(--accent2); }
+  .flow-step.ok .step-tag { color: var(--accent2); }
+  .flow-arrow { display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 20px; font-weight: 700; padding: 0 2px; }
+
+  .note {
+    background: rgba(210,153,34,0.1); border: 1px solid rgba(210,153,34,0.35);
+    border-radius: 8px; padding: 10px 14px; font-size: 13.5px; margin: 10px 0;
+  }
+  .note.blue { background: rgba(88,166,255,0.09); border-color: rgba(88,166,255,0.35); }
+  .note.green { background: rgba(63,185,80,0.09); border-color: rgba(63,185,80,0.35); }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13.5px; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--panel2); color: #fff; font-weight: 600; }
+
+  .fn-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .fn-head h2 { margin: 0; font-size: 17px; }
+  .pill { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--border); color: var(--accent2); font-weight: 600; }
+  .pill.p1 { color: var(--accent); }
+  .pill.p2 { color: var(--purple); }
+  .pill.p3 { color: var(--accent2); }
+  .pill.acc { color: var(--warn); }
+  .explain-list { margin: 8px 0 0; padding-left: 18px; font-size: 13.5px; }
+  .explain-list li { margin-bottom: 5px; }
+
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .btn {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 7px; padding: 8px 13px; font-size: 13.5px; cursor: pointer; font-weight: 600;
+    transition: .15s;
+  }
+  .btn:hover { border-color: var(--accent); color: #fff; }
+  .btn.primary, .btn.active-filter { background: rgba(88,166,255,0.18); border-color: var(--accent); color: #cce6ff; }
+  select.btn { padding-right: 10px; }
+
+  .code-block[hidden], .qa-item[hidden] { display: none !important; }
+
+  /* Accordion */
+  .qa-item { border: 1px solid var(--border); border-radius: 8px; background: var(--panel); margin-bottom: 8px; overflow: hidden; }
+  .qa-q {
+    width: 100%; text-align: left; background: var(--panel2); color: var(--text);
+    border: none; padding: 13px 16px; cursor: pointer; font-size: 14.5px; font-weight: 600;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .qa-q:hover { background: #222d40; }
+  .qa-q .chev { color: var(--accent); font-size: 13px; flex-shrink: 0; transition: transform .15s; }
+  .qa-item.open .qa-q .chev { transform: rotate(90deg); }
+  .qa-tag { font-size: 11px; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--border); margin-right: 6px; vertical-align: middle; font-weight: 700; }
+  .qa-tag.p1 { color: var(--accent); background: rgba(88,166,255,0.1); }
+  .qa-tag.p2 { color: var(--purple); background: rgba(188,140,255,0.1); }
+  .qa-tag.p3 { color: var(--accent2); background: rgba(63,185,80,0.1); }
+  .qa-a { display: none; padding: 12px 16px 14px; font-size: 14px; border-top: 1px solid var(--border); background: var(--panel); }
+  .qa-item.open .qa-a { display: block; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+
+  /* Quiz */
+  .scorebar {
+    position: sticky; top: 48px; z-index: 15;
+    background: #131a25; border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 16px; margin-bottom: 16px;
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  }
+  .score-stats { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; font-weight: 600; }
+  .score-stats .ok { color: var(--accent2); }
+  .score-stats .bad { color: var(--danger); }
+  .progress-wrap { flex: 1 1 180px; max-width: 280px; height: 8px; background: var(--code-bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .2s; }
+
+  .q-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px; margin-bottom: 14px;
+  }
+  .q-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 6px; flex-wrap: wrap; }
+  .q-topic { color: var(--purple); font-weight: 600; }
+  .q-text { font-size: 15px; font-weight: 600; margin-bottom: 12px; line-height: 1.5; }
+  .opts { display: grid; gap: 8px; }
+  .opt-btn {
+    text-align: left; background: var(--panel2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;
+    cursor: pointer; font-size: 14px; display: flex; gap: 10px; align-items: flex-start;
+    transition: .12s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: #212c3e; }
+  .opt-btn:disabled { cursor: default; opacity: 0.92; }
+  .opt-letter {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: 6px; background: var(--code-bg);
+    border: 1px solid var(--border); font-weight: 700; font-size: 12.5px; flex-shrink: 0; color: var(--accent);
+  }
+  .opt-btn.correct { background: rgba(63,185,80,0.16); border-color: var(--accent2); }
+  .opt-btn.correct .opt-letter { background: var(--accent2); border-color: var(--accent2); color: #0b0f16; }
+  .opt-btn.wrong { background: rgba(248,81,73,0.16); border-color: var(--danger); }
+  .opt-btn.wrong .opt-letter { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .q-feedback { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; border: 1px solid var(--border); }
+  .q-feedback.show { display: block; }
+  .q-feedback.ok { background: rgba(63,185,80,0.1); border-color: rgba(63,185,80,0.4); }
+  .q-feedback.bad { background: rgba(248,81,73,0.1); border-color: rgba(248,81,73,0.4); }
+  .q-feedback strong.ok { color: var(--accent2); }
+  .q-feedback strong.bad { color: var(--danger); }
+
+  footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 16px; border-top: 1px solid var(--border); }
+  @media (max-width: 640px) {
+    .flow-arrow { transform: rotate(90deg); width: 100%; }
+    header h1 { font-size: 18px; }
+    .scorebar { top: 46px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Ôn thi vấn đáp toàn đồ án — LAN Chat &amp; File Sharing (P2P)</h1>
+    <p>Nhóm: <strong>Linh (TV1: UDP &amp; Protocol)</strong> • <strong>Phú (TV2: TCP Chat P2P)</strong> • <strong>Thiết (TV3: File Transfer, Console UI &amp; lanchat)</strong> • Repo: <code>25120086_25120122_25120140</code></p>
+    <div>
+      <span class="badge">7 module Python</span>
+      <span class="badge green">100 câu trắc nghiệm • 11 chủ đề</span>
+      <span class="badge purple">40 câu hỏi vấn đáp</span>
+      <span class="badge warn">Tự chứa • Mở mọi thiết bị</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="flow">1. Sơ đồ luồng</button>
+    <button class="tab-btn" data-tab="theory">2. Kiến thức Socket</button>
+    <button class="tab-btn" data-tab="code">3. Giải thích code</button>
+    <button class="tab-btn" data-tab="qa">4. Câu hỏi vấn đáp</button>
+    <button class="tab-btn" data-tab="quiz">5. Trắc nghiệm</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===================== TAB 1: SƠ ĐỒ LUỒNG ===================== -->
+<section id="tab-flow" class="tab-panel active">
+
+  <div class="card">
+    <h2>1. Toàn cảnh 6 loại luồng (Thread) trong 1 tiến trình <code>lanchat.py</code></h2>
+    <p class="muted">Mỗi máy chạy chung 1 ứng dụng P2P. Khi đang mở kết nối chat với <em>k</em> người, tiến trình có <strong><code>5 + k</code> luồng</strong> (chưa tính <code>file_sender_thread</code> nếu đang gửi file). Ví dụ chat với 2 người → <strong>7 luồng</strong> chạy song song.</p>
+    <div class="grid grid-3" style="margin-top:12px">
+      <div class="thread-box green">
+        <div class="t-title">Main thread (1 luồng — Thiết)</div>
+        <div class="t-meta">Chờ bàn phím (<code>read_single_key</code>)</div>
+        <ul>
+          <li>Cập nhật <code>input_buffer</code> dưới <code>screen_lock</code></li>
+          <li>Nhấn Enter → gọi <code>dispatch_line</code></li>
+          <li>Điều phối <code>/list</code>, <code>/status</code>, <code>/chat</code>, <code>/send</code>, <code>/leave</code>, <code>/help</code>, <code>/quit</code></li>
+          <li>Khởi tạo UDP/TCP socket &amp; dọn sạch khi thoát</li>
+        </ul>
+      </div>
+      <div class="thread-box">
+        <div class="t-title">3 luồng UDP (Linh — TV1, daemon)</div>
+        <div class="t-meta">Discovery cổng UDP 9999</div>
+        <ul>
+          <li><code>udp_broadcaster_thread</code>: phát <code>HELLO|...</code> mỗi 3s</li>
+          <li><code>udp_listener_thread</code>: nghe gói <code>HELLO|</code>, cập nhật <code>online_peers</code></li>
+          <li><code>udp_timeout_thread</code>: quét mỗi 2s, xóa peer im lặng &gt;10s</li>
+        </ul>
+      </div>
+      <div class="thread-box warn">
+        <div class="t-title">TCP acceptor (1 luồng — Phú, daemon)</div>
+        <div class="t-meta">Chờ <code>listen_sock.accept()</code></div>
+        <ul>
+          <li>Chạy hàm <code>tcp_acceptor_thread</code></li>
+          <li>Đón kết nối TCP mới (chat hoặc file)</li>
+          <li>Mỗi kết nối spawn 1 <code>tcp_receiver_thread</code> riêng</li>
+          <li>Thoát khi <code>stop_event</code> bật và <code>tcp_listen</code> bị đóng</li>
+        </ul>
+      </div>
+      <div class="thread-box purple">
+        <div class="t-title">TCP receiver (k luồng — Phú, daemon)</div>
+        <div class="t-meta">1 luồng cho mỗi kết nối TCP</div>
+        <ul>
+          <li>Đọc header lệnh: <code>PEER</code>, <code>FPEER</code>, <code>MSG</code>, <code>FILE</code>, <code>BYE</code></li>
+          <li>Chat → gọi <code>handle_incoming_msg</code></li>
+          <li>File → gọi <code>handle_incoming_file</code> (TV3) rồi <code>break</code></li>
+          <li>Là <strong>nơi duy nhất</strong> gọi <code>sock.close()</code></li>
+        </ul>
+      </div>
+      <div class="thread-box green">
+        <div class="t-title">File sender (mỗi lần <code>/send</code> — Thiết)</div>
+        <div class="t-meta">Chạy nền (daemon) khi gửi file</div>
+        <ul>
+          <li>Mở kết nối TCP <strong>riêng</strong> tới peer</li>
+          <li>Gửi <code>FPEER|tên|FILE|tên_file|size|</code> + chunk 8KB</li>
+          <li>Báo tiến độ mỗi mốc 20%</li>
+          <li>Không ghi đè socket chat, không chặn gõ phím</li>
+        </ul>
+      </div>
+      <div class="thread-box danger">
+        <div class="t-title">3 Lock + 1 Event (<code>SharedState</code>)</div>
+        <div class="t-meta">Bảo vệ dữ liệu dùng chung</div>
+        <ul>
+          <li><code>peers_lock</code>: <code>online_peers</code>, <code>ordered_peer_names</code>, <code>my_status</code></li>
+          <li><code>chat_lock</code>: <code>current_partner</code>, <code>active_conns</code>, <code>chat_histories</code>, <code>unread_counts</code></li>
+          <li><code>screen_lock</code>: <code>input_buffer</code> &amp; in ra stdout</li>
+          <li><code>stop_event</code>: <code>threading.Event</code> báo mọi luồng dừng</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note blue"><strong>Quy tắc vàng tránh deadlock:</strong> Không gọi I/O mạng (<code>send_all</code>, <code>recv</code>) hay gọi <code>show_message()</code> (cần xin <code>screen_lock</code>) khi đang giữ <code>peers_lock</code> hoặc <code>chat_lock</code>.</div>
+  </div>
+
+  <div class="card">
+    <h2>2. Kịch bản Phần 1 — UDP Discovery &amp; Timeout (Linh)</h2>
+    <div class="flow-row">
+      <div class="flow-step net"><div class="step-tag">1. Broadcaster (3s)</div>Khóa <code>peers_lock</code> đọc <code>my_status</code> → gửi <code>HELLO|name|tcp_port|status</code> tới <code>(bcast_ip, 9999)</code> bằng <code>sendto()</code>. Chờ bằng <code>stop_event.wait(3.0)</code>.</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-tag">2. Listener</div><code>recvfrom(1024)</code> nhận gói → tách <code>split("|")</code> kiểm tra đủ 4 phần &amp; bắt đầu bằng <code>"HELLO"</code>, cổng <code>1..65535</code> → <strong>bỏ qua broadcast của chính mình</strong>.</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step lock"><div class="step-tag">3. Cập nhật</div>Ghi <code>PeerInfo(name, addr[0], port, status, time.monotonic())</code> vào <code>online_peers</code> dưới <code>peers_lock</code>. Báo online mới hoặc đổi trạng thái ngoài lock.</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step ok"><div class="step-tag">4. Timeout (2s)</div><code>udp_timeout_thread</code> quét <code>list(online_peers.keys())</code>; nếu <code>now - last_seen &gt; 10.0</code> thì xóa peer và báo <code>da offline (timeout 10s)</code>.</div>
+    </div>
+    <div class="note"><strong>Vì sao test 1 máy dùng <code>--bcast 127.255.255.255</code>?</strong> Khi offline/không có Wi-Fi, gói broadcast loopback vẫn chạy qua nhiều tiến trình cùng bind cổng <code>9999</code> nhờ <code>SO_REUSEADDR</code> (và <code>SO_REUSEPORT</code> trên macOS/BSD).</div>
+  </div>
+
+  <div class="card">
+    <h2>3. Kịch bản Phần 2 — Phú gõ <code>/chat Linh</code> &amp; Gửi tin nhắn <code>&lt;text&gt;</code></h2>
+    <div class="flow-row">
+      <div class="flow-step lock"><div class="step-tag">1. Tra cứu peer</div><code>cmd_chat</code> khóa <code>peers_lock</code> tìm trong <code>online_peers</code> (nếu gõ số <code>/chat 2</code> → <code>ordered_peer_names[1]</code>).</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step net"><div class="step-tag">2. Bắt tay TCP</div>Nếu chưa có trong <code>active_conns</code>: <code>connect_to_peer</code> (timeout 5s → <code>settimeout(None)</code>), gửi <code>PEER|Phu|</code>, lưu <code>active_conns["Linh"]</code>, bật receiver thread.</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-tag">3. Gửi tin (Main)</div><code>cmd_send_text</code> lấy <code>partner, sock</code> trong lock, nhả lock → <code>pack_chat_msg(text)</code> tạo <code>MSG|&lt;len_utf8&gt;|&lt;bytes&gt;</code> → <code>send_all</code> ngoài lock.</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step ok"><div class="step-tag">4. Nhận tin (Receiver)</div>Bên Linh đọc <code>MSG</code> → <code>len</code> (≤1 MiB) → <code>recv_all</code> → decode UTF-8 (<code>errors="replace"</code>) → <code>handle_incoming_msg</code> (in thẳng hoặc tăng unread).</div>
+    </div>
+    <pre>Máy Phú (Main)                         Mạng TCP                        Máy Linh (Acceptor / Receiver)
+────────────────────────────────────────────────────────────────────────────────────────────────────────
+cmd_chat("Linh") → connect_to_peer() ─── SYN / SYN-ACK / ACK ────────► accept() → client_sock mới
+  send_all("PEER|Phu|") ──────────────── PEER|Phu| ──────────────────► receiver("") đọc tên → active_conns["Phu"]
+  start receiver(s, "Linh")
+cmd_send_text("Chào Linh") ───────────── MSG|10|Chào Linh ───────────► recv_until → recv_all(10) → handle_incoming_msg</pre>
+  </div>
+
+  <div class="card">
+    <h2>4. Kịch bản Phần 3 — Truyền file <code>/send &lt;file&gt;</code> song song với chat (Thiết)</h2>
+    <div class="flow-row">
+      <div class="flow-step"><div class="step-tag">1. Main (/send)</div><code>cmd_send_file</code> kiểm tra <code>current_partner</code> (<code>chat_lock</code>) và lấy IP/port từ <code>online_peers</code> (<code>peers_lock</code>) → spawn <code>file_sender_thread</code> (daemon).</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step net"><div class="step-tag">2. Kênh TCP riêng</div>Mở socket mới <code>fsock = connect_to_peer(ip, port)</code>. Gửi gộp <code>FPEER|tên|</code> + <code>FILE|tên_file|size|</code>.</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-tag">3. Gửi chunk 8KB</div>Mở file <code>"rb"</code>, lặp đọc <code>8192</code> byte và <code>send_all</code>; cập nhật mốc <code>20%, 40%, 60%, 80%, 100%</code>. Xong gọi <code>fsock.close()</code> ở <code>finally</code>.</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step ok"><div class="step-tag">4. Nhận &amp; lưu file</div>Receiver bên kia đọc <code>FPEER</code> (<code>is_file_conn=True</code>, không đè socket chat) → đọc <code>FILE</code> → <code>handle_incoming_file</code> lưu <code>downloads/&lt;safe_name&gt;</code> (lỗi giữa chừng thì xóa file dở).</div>
+    </div>
+    <div class="note green"><strong>Vì sao vẫn chat bình thường trong lúc truyền file?</strong> Nhờ 2 yếu tố: (1) gửi file chạy trên <strong>luồng riêng</strong> <code>file_sender_thread</code>, và (2) dùng <strong>kết nối TCP riêng</strong> mang thẻ <code>FPEER|</code> nên không đè hay khóa socket chat trong <code>active_conns</code>.</div>
+  </div>
+
+  <div class="card">
+    <h2>5. Kịch bản Phần 3 — Console UI không vỡ dòng (<code>ui_console.py</code> + <code>lanchat.py</code>)</h2>
+    <div class="flow-row">
+      <div class="flow-step"><div class="step-tag">1. Người dùng đang gõ</div><code>main</code> đọc từng phím qua <code>read_single_key()</code> (không đợi Enter), nối vào <code>state.input_buffer</code> (vd <code>"xin ch"</code>) dưới <code>screen_lock</code>.</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step net"><div class="step-tag">2. Tin nhắn đến nền</div>Luồng UDP / TCP receiver / File sender gọi <code>show_message(state, "[Linh] Hi!")</code>.</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step lock"><div class="step-tag">3. Xóa &amp; vẽ lại</div>Khóa <code>screen_lock</code> → ghi <code>\r\033[K</code> (về đầu dòng + xóa hết dòng) → ghi <code>"[Linh] Hi!\n"</code> → ghi lại <code>"&gt; xin ch"</code> → <code>flush()</code>.</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step ok"><div class="step-tag">4. Gõ tiếp không mất chữ</div>Màn hình sạch sẽ, chữ đang gõ dở nằm nguyên vẹn ở dòng cuối cùng.</div>
+    </div>
+    <pre>Trước khi tin đến:   &gt; xin ch_
+Sau show_message():  [Linh] Hi!
+                     &gt; xin ch_    (giữ nguyên nội dung đang gõ!)</pre>
+  </div>
+
+  <div class="card">
+    <h2>6. Kịch bản <code>/leave</code>, Peer <code>Ctrl+C</code> &amp; <code>/quit</code></h2>
+    <div class="grid grid-3">
+      <div class="thread-box warn">
+        <div class="t-title">Lệnh <code>/leave</code></div>
+        <ul>
+          <li><code>chat_lock</code>: <code>pop(partner, None)</code>, reset <code>current_partner = ""</code></li>
+          <li>Gửi <code>b"BYE|"</code> rồi gọi <code>sock.shutdown(SHUT_RDWR)</code></li>
+          <li>Receiver của mình thức dậy → <code>finally</code> tự gọi <code>sock.close()</code></li>
+          <li>Receiver bên kia đọc <code>BYE</code> → <code>close()</code> &amp; báo mất kết nối</li>
+        </ul>
+      </div>
+      <div class="thread-box danger">
+        <div class="t-title">Peer tắt đột ngột (<code>Ctrl+C</code>)</div>
+        <ul>
+          <li>Đóng lịch sự (FIN): <code>recv()</code> trả <code>b""</code></li>
+          <li>Tắt đột ngột (RST): ném <code>ConnectionResetError</code></li>
+          <li><code>recv_until</code>/<code>recv_all</code> trả <code>None</code> → receiver <code>break</code></li>
+          <li><code>finally</code> đóng socket, xóa <code>active_conns</code> (nếu <code>is sock</code>), báo không crash</li>
+        </ul>
+      </div>
+      <div class="thread-box muted-b">
+        <div class="t-title">Lệnh <code>/quit</code> (hoặc <code>Ctrl+C</code>)</div>
+        <ul>
+          <li><code>state.stop_event.set()</code> bật cờ dừng toàn bộ luồng</li>
+          <li><code>close_all_conns(state)</code>: gửi <code>BYE|</code> + <code>shutdown</code> mọi socket</li>
+          <li>Đóng <code>udp_sock</code> &amp; <code>tcp_listen</code> (đánh thức <code>accept()</code>/<code>recvfrom()</code>)</li>
+          <li>Gọi <code>restore_terminal(old_settings)</code> khôi phục console</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===================== TAB 2: KIẾN THỨC SOCKET ===================== -->
+<section id="tab-theory" class="tab-panel">
+
+  <div class="card">
+    <h2>1. Tổng quan TCP vs UDP &amp; Kiến trúc P2P</h2>
+    <table>
+      <thead><tr><th>Tiêu chí</th><th>TCP (<code>SOCK_STREAM</code>)</th><th>UDP (<code>SOCK_DGRAM</code>)</th></tr></thead>
+      <tbody>
+        <tr><td>Kết nối</td><td>Hướng kết nối (bắt tay 3 bước <code>SYN → SYN-ACK → ACK</code>)</td><td>Phi kết nối (gửi thẳng qua <code>sendto</code>)</td></tr>
+        <tr><td>Độ tin cậy &amp; thứ tự</td><td>Đảm bảo đến, đúng thứ tự, tự truyền lại nếu mất</td><td>Không đảm bảo đến, có thể mất hoặc sai thứ tự</td></tr>
+        <tr><td>Ranh giới gói tin</td><td>Luồng byte liên tục → bắt buộc tự làm framing</td><td>Từng datagram độc lập (giữ nguyên ranh giới)</td></tr>
+        <tr><td>Hỗ trợ broadcast</td><td>Không (chỉ 1-1)</td><td>Có (<code>SO_BROADCAST</code>)</td></tr>
+        <tr><td><strong>Trong đồ án</strong></td><td><strong>Chat (<code>MSG|</code>) &amp; Truyền file (<code>FILE|</code>)</strong> — Phú &amp; Thiết</td><td><strong>Discovery &amp; trạng thái online (<code>HELLO|</code>)</strong> — Linh</td></tr>
+      </tbody>
+    </table>
+    <ul class="explain-list">
+      <li><strong>Socket &amp; Bộ 4 (4-tuple):</strong> Mỗi kết nối TCP được định danh bởi <code>(IP nguồn, Port nguồn, IP đích, Port đích)</code>. Nhờ đó nhiều client cùng nối vào 1 cổng listen (vd <code>5001</code>) vẫn tách biệt hoàn toàn.</li>
+      <li><strong>Số hiệu cổng (Port):</strong> số nguyên <strong>16 bit</strong> (<code>0–65535</code>). Cổng <code>0–1023</code> là cổng hệ thống; nên dùng <code>1024–65535</code>. Nhập vượt quá (vd <code>134123</code>) ném <code>OverflowError</code>.</li>
+      <li><strong>P2P vs Client–Server:</strong> Khác với mẫu <code>03_server.py</code> (1 server trung tâm broadcast), đồ án P2P không có server trung tâm — mọi máy chạy chung <code>lanchat.py</code>, vừa lắng nghe vừa chủ động kết nối.</li>
+    </ul>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <h2>2. Phần 1 — UDP Discovery &amp; Protocol (Linh)</h2>
+      <ul class="explain-list">
+        <li><code>SOCK_DGRAM</code>: socket UDP phi kết nối, dùng <code>sendto(bytes, (ip, port))</code> và <code>recvfrom(bufsize)</code> (trả <code>(data, (ip, port))</code>).</li>
+        <li><strong>Tùy chọn socket (phải đặt TRƯỚC <code>bind</code>):</strong>
+          <code>SO_REUSEADDR</code> cho phép nhiều tiến trình cùng bind cổng <code>9999</code> / tái sử dụng ngay sau khi tắt;
+          <code>SO_REUSEPORT</code> cần trên macOS/BSD;
+          <code>SO_BROADCAST</code> cho phép gửi gói quảng bá.</li>
+        <li><strong>Địa chỉ broadcast:</strong> <code>255.255.255.255</code> dùng trên mạng LAN/Wi-Fi thật; <code>127.255.255.255</code> dùng khi test nhiều cửa sổ offline trên 1 máy.</li>
+        <li><strong><code>time.monotonic()</code> vs <code>time.time()</code>:</strong> <code>monotonic()</code> luôn tăng đều, không bị nhảy lùi nếu đồng hồ hệ thống đổi giờ (NTP/người dùng chỉnh) → dùng đo timeout 10s cực chuẩn.</li>
+        <li><strong><code>stop_event.wait(3.0)</code> vs <code>time.sleep(3.0)</code>:</strong> <code>wait(3.0)</code> vừa chờ 3s vừa thoát <strong>ngay lập tức</strong> khi <code>/quit</code> gọi <code>stop_event.set()</code>, không phải chờ hết 3 giây.</li>
+        <li><strong>Lọc broadcast của chính mình:</strong> So sánh <code>p_name == state.my_name and p_port == state.my_tcp_port</code> để máy không tự thêm mình vào danh sách bạn online.</li>
+        <li><strong><code>recv_until</code> / <code>recv_all</code> / <code>send_all</code>:</strong> bộ helper dùng chung giúp đọc/gửi đúng số byte, chống dính gói &amp; cắt gói.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>3. Phần 2 — TCP Chat P2P Đa luồng (Phú)</h2>
+      <ul class="explain-list">
+        <li><strong>Vòng đời Server:</strong> <code>socket() → setsockopt(SO_REUSEADDR) → bind(("", port)) → listen(16) → accept()</code>.</li>
+        <li><strong>Vòng đời Client:</strong> <code>socket() → settimeout(5) → connect((ip, port)) → settimeout(None) → sendall() / recv()</code>.</li>
+        <li><strong><code>listen(16)</code> (backlog):</strong> số kết nối tối đa xếp hàng chờ <code>accept()</code>, KHÔNG phải số người chat tối đa.</li>
+        <li><strong><code>accept()</code> trả socket MỚI</strong> <code>client_sock</code> có cổng local trùng cổng listen; <code>listen_sock</code> vẫn đứng nghe người khác.</li>
+        <li><strong>Framing &amp; UTF-8:</strong> <code>PEER|&lt;tên&gt;|</code>, <code>FPEER|&lt;tên&gt;|</code>, <code>MSG|&lt;len_byte&gt;|&lt;utf8&gt;</code>, <code>FILE|&lt;tên_file&gt;|&lt;size&gt;|&lt;bytes&gt;</code>, <code>BYE|</code>. Độ dài đo theo <strong>byte UTF-8</strong> (<code>"Phú"</code> = 4 byte).</li>
+        <li><strong><code>send</code> vs <code>sendall</code>:</strong> <code>send()</code> có thể chỉ gửi 1 phần dữ liệu; <code>sendall()</code> lặp gửi cho đến khi hết.</li>
+        <li><strong><code>b""</code> (FIN) vs <code>ConnectionResetError</code> (RST):</strong> <code>recv()</code> trả rỗng khi đầu kia đóng lịch sự; ném <code>ConnectionResetError</code> khi tắt đột ngột/rớt mạng.</li>
+        <li><strong><code>shutdown(SHUT_RDWR)</code> vs <code>close()</code>:</strong> <code>shutdown</code> ngắt đọc/ghi và đánh thức luồng đang chặn ở <code>recv()</code>; <code>close()</code> giải phóng file descriptor (chỉ gọi ở <code>finally</code> của receiver).</li>
+        <li><strong>Full-duplex vs Half-duplex:</strong> Tách luồng gửi (main) và luồng nhận (receiver) giúp nhắn 2 chiều cùng lúc, khác mẫu tuần tự <code>02_server.py</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <h2>4. Phần 3 — File Transfer &amp; Console UI (Thiết)</h2>
+      <ul class="explain-list">
+        <li><strong>Chế độ nhị phân <code>"rb"</code> / <code>"wb"</code>:</strong> đọc/ghi nguyên vẹn từng byte cho mọi loại file (ảnh, PDF, zip, exe) không bị hỏng ký tự hay đổi xuống dòng <code>\r\n</code>.</li>
+        <li><strong>Chunk 8192 byte (8 KB):</strong> không nạp toàn bộ file vào RAM (ví dụ file vài trăm MB sẽ tràn bộ nhớ). Khi nhận luôn dùng <code>to_read = min(8192, file_size - received)</code> để không đọc lố byte.</li>
+        <li><strong>Chống Path Traversal (<code>_clean_filename</code>):</strong> đổi <code>\</code> thành <code>/</code> rồi gọi <code>os.path.basename(...)</code> để biến đường dẫn độc hại kiểu <code>../../evil.exe</code> thành <code>evil.exe</code>, chỉ lưu trong <code>downloads/</code>.</li>
+        <li><strong>Xóa file tải dở trên Windows:</strong> đặt <code>os.remove(save_path)</code> <strong>bên ngoài</strong> khối <code>with open(...)</code> để đảm bảo file đã đóng hoàn toàn (nếu chưa đóng Windows sẽ báo lỗi khóa file <code>PermissionError</code>).</li>
+        <li><strong>Đọc phím không chờ Enter:</strong> Windows dùng <code>msvcrt.getwch()</code> (bỏ mã thứ 2 khi gặp <code>\x00</code> hoặc <code>\xe0</code> của phím mũi tên/F1–F12); Linux/macOS dùng <code>termios</code> + <code>tty.setcbreak</code> và khôi phục qua <code>restore_terminal()</code> khi thoát.</li>
+        <li><strong>Vẽ lại dòng không vỡ chữ:</strong> Windows gọi <code>os.system("")</code> để bật hỗ trợ mã màu/điều khiển ANSI. <code>CLEAR_LINE = "\r\033[K"</code> đưa con trỏ về đầu dòng và xóa tới cuối dòng trước khi in tin mới và vẽ lại <code>&gt; </code> + <code>input_buffer</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>5. Đồng bộ đa luồng &amp; Giao thức tổng thể</h2>
+      <table>
+        <thead><tr><th>Gói tin</th><th>Giao thức</th><th>Định dạng chuẩn</th></tr></thead>
+        <tbody>
+          <tr><td>Điểm danh</td><td>UDP (9999)</td><td><code>HELLO|&lt;name&gt;|&lt;tcp_port&gt;|&lt;status&gt;</code></td></tr>
+          <tr><td>Định danh chat</td><td>TCP</td><td><code>PEER|&lt;name&gt;|</code></td></tr>
+          <tr><td>Định danh file</td><td>TCP (riêng)</td><td><code>FPEER|&lt;name&gt;|</code></td></tr>
+          <tr><td>Tin nhắn chat</td><td>TCP</td><td><code>MSG|&lt;byte_len&gt;|&lt;utf-8 text&gt;</code></td></tr>
+          <tr><td>Truyền file</td><td>TCP (riêng)</td><td><code>FILE|&lt;filename&gt;|&lt;size_bytes&gt;|&lt;raw bytes&gt;</code></td></tr>
+          <tr><td>Rời phiên chat</td><td>TCP</td><td><code>BYE|</code></td></tr>
+        </tbody>
+      </table>
+      <ul class="explain-list">
+        <li><strong>3 lock độc lập:</strong> <code>peers_lock</code> (UDP), <code>chat_lock</code> (TCP Chat), <code>screen_lock</code> (Console UI). Tách lock giúp luồng in màn hình không bị kẹt bởi luồng UDP hay TCP.</li>
+        <li><strong>Tránh Race Condition:</strong> Khi xóa peer timeout trong dict phải duyệt trên bản sao <code>list(state.online_peers.keys())</code> để tránh <code>RuntimeError: dictionary changed size during iteration</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===================== TAB 3: GIẢI THÍCH CODE ===================== -->
+<section id="tab-code" class="tab-panel">
+
+  <div class="filter-bar" id="code-filter">
+    <button class="btn active-filter" data-part="all">Tất cả (7 module)</button>
+    <button class="btn" data-part="p1">Phần 1 — Linh (TV1)</button>
+    <button class="btn" data-part="p2">Phần 2 — Phú (TV2)</button>
+    <button class="btn" data-part="p3">Phần 3 — Thiết (TV3)</button>
+  </div>
+
+  <!-- ===== PHẦN 1: shared_state.py ===== -->
+  <div class="card code-block" data-part="p1">
+    <div class="fn-head">
+      <h2><code>shared_state.py</code> — Hợp đồng dữ liệu dùng chung</h2>
+      <span class="pill p1">Phần 1 — Linh (TV1)</span>
+    </div>
+    <pre>@dataclass
+class PeerInfo:
+    name: str
+    ip: str
+    tcp_port: int = 5000
+    status: str = "online"
+    last_seen: float = 0.0
+
+class SharedState:
+    def __init__(self, my_name: str, my_tcp_port: int = 5000,
+                 udp_port: int = 9999, bcast_ip: str = "255.255.255.255"):
+        self.my_name = my_name
+        self.my_tcp_port = my_tcp_port
+        self.udp_port = udp_port
+        self.bcast_ip = bcast_ip
+        self.my_status = "online"
+        self.stop_event = threading.Event()
+
+        self.peers_lock = threading.Lock()
+        self.online_peers: dict[str, PeerInfo] = {}
+        self.ordered_peer_names: list[str] = []
+
+        self.chat_lock = threading.Lock()
+        self.current_partner: str = ""
+        self.active_conns: dict[str, socket.socket] = {}
+        self.chat_histories: dict[str, list[str]] = {}
+        self.unread_counts: dict[str, int] = {}
+
+        self.screen_lock = threading.Lock()
+        self.input_buffer: str = ""</pre>
+    <ul class="explain-list">
+      <li><code>PeerInfo</code> (<code>@dataclass</code>): tự sinh <code>__init__</code>, lưu tên, IP, cổng TCP, trạng thái (<code>online</code>/<code>away</code>) và mốc thời gian <code>last_seen</code> (từ <code>time.monotonic()</code>).</li>
+      <li><code>stop_event</code>: cờ <code>threading.Event</code> dùng báo hiệu toàn bộ luồng nền dừng ngay khi người dùng gõ <code>/quit</code>.</li>
+      <li>Chia thành <strong>3 khóa độc lập</strong> (<code>peers_lock</code>, <code>chat_lock</code>, <code>screen_lock</code>) tương ứng 3 nhóm dữ liệu của TV1, TV2, TV3.</li>
+    </ul>
+  </div>
+
+  <!-- ===== PHẦN 1: protocol.py ===== -->
+  <div class="card code-block" data-part="p1">
+    <div class="fn-head">
+      <h2><code>protocol.py</code> — TCP Framing &amp; Helper kết nối</h2>
+      <span class="pill p1">Phần 1 — Linh (TV1)</span>
+    </div>
+    <pre>def send_all(sock: socket.socket, data: bytes) -> bool:
+    try:
+        sock.sendall(data)
+        return True
+    except OSError:
+        return False
+
+def recv_all(sock: socket.socket, length: int) -> bytes | None:
+    buf = bytearray()
+    while len(buf) &lt; length:
+        try:
+            chunk = sock.recv(length - len(buf))
+        except OSError:
+            return None
+        if not chunk:
+            return None
+        buf.extend(chunk)
+    return bytes(buf)
+
+def recv_until(sock: socket.socket, delim: bytes = b"|", max_len: int = 256) -> str | None:
+    buf = bytearray()
+    while len(buf) &lt; max_len:
+        try:
+            ch = sock.recv(1)
+        except OSError:
+            return None
+        if not ch:
+            return None
+        if ch == delim:
+            return buf.decode("utf-8", errors="replace")
+        buf.extend(ch)
+    return None
+
+def pack_chat_msg(text: str) -> bytes:
+    payload = text.encode("utf-8")
+    return f"MSG|{len(payload)}|".encode("utf-8") + payload
+
+def pack_file_header(filename: str, size: int) -> bytes:
+    return f"FILE|{filename}|{size}|".encode("utf-8")
+
+def connect_to_peer(ip: str, port: int, timeout: float = 5.0) -> socket.socket | None:
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    try:
+        s.settimeout(timeout)
+        s.connect((ip, port))
+        s.settimeout(None)
+        return s
+    except OSError:
+        s.close()
+        return None</pre>
+    <ul class="explain-list">
+      <li><code>send_all</code>: bọc <code>sendall()</code>, trả <code>bool</code> để bên gọi không phải tự viết <code>try/except OSError</code> khắp nơi.</li>
+      <li><code>recv_all</code>: lặp đọc <code>length - len(buf)</code> byte cho tới khi gom đủ đúng <code>length</code> byte (chống cắt gói TCP). Trả <code>None</code> khi <code>b""</code> hoặc lỗi socket.</li>
+      <li><code>recv_until</code>: đọc từng byte <code>recv(1)</code> tới dấu <code>|</code> để không đọc lố sang trường dữ liệu tiếp theo; chặn <code>max_len</code> chống gói lỗi vô hạn.</li>
+      <li><code>pack_chat_msg</code>: đo độ dài theo <strong>số byte UTF-8</strong> (<code>len(payload)</code>) chứ không phải số ký tự (<code>"Phú"</code> → <code>b"MSG|4|Phú"</code>).</li>
+      <li><code>connect_to_peer</code>: đặt timeout 5s để không treo khi peer offline; bắt tay xong gọi <code>settimeout(None)</code> về blocking cho luồng receiver; lỗi thì <code>s.close()</code> và trả <code>None</code>.</li>
+    </ul>
+  </div>
+
+  <!-- ===== PHẦN 1: udp_discovery.py ===== -->
+  <div class="card code-block" data-part="p1">
+    <div class="fn-head">
+      <h2><code>udp_discovery.py</code> — Tự động tìm bạn &amp; trạng thái online</h2>
+      <span class="pill p1">Phần 1 — Linh (TV1) • 3 luồng UDP</span>
+    </div>
+    <pre>def create_udp_socket(udp_port: int) -> socket.socket:
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    if hasattr(socket, "SO_REUSEPORT"):
+        try:
+            s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
+        except OSError:
+            pass
+    s.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+    s.bind(("", udp_port))
+    return s
+
+def udp_broadcaster_thread(state: SharedState, udp_sock: socket.socket) -> None:
+    while not state.stop_event.is_set():
+        with state.peers_lock:
+            status_copy = state.my_status
+        msg = f"HELLO|{state.my_name}|{state.my_tcp_port}|{status_copy}".encode("utf-8")
+        try:
+            udp_sock.sendto(msg, (state.bcast_ip, state.udp_port))
+        except OSError:
+            if state.stop_event.is_set():
+                break
+        if state.stop_event.wait(3.0):
+            break
+
+def udp_listener_thread(state: SharedState, udp_sock: socket.socket) -> None:
+    while not state.stop_event.is_set():
+        try:
+            data, addr = udp_sock.recvfrom(1024)
+        except OSError:
+            if state.stop_event.is_set():
+                break
+            continue
+        msg = data.decode("utf-8", errors="replace")
+        parts = msg.split("|")
+        if len(parts) != 4 or parts[0] != "HELLO":
+            continue
+        p_name, p_status = parts[1].strip(), parts[3].strip()
+        if not p_name:
+            continue
+        if p_status not in ("online", "away"):
+            p_status = "online"
+        try:
+            p_port = int(parts[2])
+        except ValueError:
+            continue
+        if not (1 &lt;= p_port &lt;= 65535):
+            continue
+        if p_name == state.my_name and p_port == state.my_tcp_port:
+            continue
+        peer_ip, now = addr[0], time.monotonic()
+        is_new = status_changed = False
+        with state.peers_lock:
+            info = state.online_peers.get(p_name)
+            if info is None:
+                state.online_peers[p_name] = PeerInfo(p_name, peer_ip, p_port, p_status, now)
+                is_new = True
+            else:
+                if info.status != p_status:
+                    status_changed = True
+                info.ip, info.tcp_port, info.status, info.last_seen = peer_ip, p_port, p_status, now
+        if is_new:
+            show_message(state, f"[*] {p_name} ({peer_ip}:{p_port}) da online.")
+        elif status_changed:
+            show_message(state, f"[*] {p_name} doi trang thai thanh {p_status}.")
+
+def udp_timeout_thread(state: SharedState) -> None:
+    while not state.stop_event.wait(2.0):
+        now = time.monotonic()
+        removed = []
+        with state.peers_lock:
+            for name in list(state.online_peers.keys()):
+                if now - state.online_peers[name].last_seen &gt; 10.0:
+                    removed.append(name)
+                    del state.online_peers[name]
+        for name in removed:
+            show_message(state, f"[*] {name} da offline (timeout 10s).")
+
+def cmd_list(state: SharedState) -> None:
+    with state.peers_lock:
+        state.ordered_peer_names.clear()
+        if not state.online_peers:
+            out = "[*] Chua co ai online."
+        else:
+            lines = []
+            for idx, name in enumerate(sorted(state.online_peers.keys()), start=1):
+                p = state.online_peers[name]
+                state.ordered_peer_names.append(p.name)
+                lines.append(f"  {idx}. {p.name} ({p.ip}:{p.tcp_port})  {p.status}")
+            out = "\n".join(lines)
+    show_message(state, out)
+
+def cmd_status(state: SharedState, new_status: str) -> None:
+    if new_status not in ("online", "away"):
+        show_message(state, "[!] Dung cu phap: /status &lt;online|away&gt;")
+        return
+    with state.peers_lock:
+        state.my_status = new_status
+    show_message(state, f"[*] Trang thai cua ban da doi thanh: {new_status}")</pre>
+    <ul class="explain-list">
+      <li><code>SO_REUSEADDR</code>, <code>SO_REUSEPORT</code> (nếu có) và <code>SO_BROADCAST</code> đều phải đặt <strong>trước</strong> <code>bind(("", udp_port))</code>.</li>
+      <li><code>udp_broadcaster_thread</code>: dùng <code>stop_event.wait(3.0)</code> thay vì <code>time.sleep(3.0)</code> để thoát ngay khi <code>/quit</code>.</li>
+      <li><code>udp_listener_thread</code>: xác thực đủ 4 trường <code>HELLO|name|port|status</code>, bỏ qua gói của chính mình, lưu <code>time.monotonic()</code>, gọi <code>show_message</code> ngoài lock.</li>
+      <li><code>udp_timeout_thread</code>: duyệt trên bản sao <code>list(state.online_peers.keys())</code> để tránh <code>RuntimeError</code> khi vừa duyệt vừa <code>del</code>.</li>
+      <li><code>cmd_list</code>: sắp xếp tên bằng <code>sorted()</code> và đồng bộ vào <code>ordered_peer_names</code> để <code>/chat &lt;số&gt;</code> của TV2 trỏ đúng người.</li>
+    </ul>
+  </div>
+
+  <!-- ===== PHẦN 2: tcp_chat.py ===== -->
+  <div class="card code-block" data-part="p2">
+    <div class="fn-head">
+      <h2><code>tcp_chat.py</code> — <code>create_tcp_listen_socket</code>, <code>tcp_acceptor_thread</code> &amp; <code>handle_incoming_msg</code></h2>
+      <span class="pill p2">Phần 2 — Phú (TV2)</span>
+    </div>
+    <pre>def create_tcp_listen_socket(port: int) -> socket.socket:
+    listen_sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    listen_sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    listen_sock.bind(("", port))
+    listen_sock.listen(16)
+    return listen_sock
+
+def tcp_acceptor_thread(state: SharedState, listen_sock: socket.socket) -> None:
+    while not state.stop_event.is_set():
+        try:
+            client_sock, _ = listen_sock.accept()
+        except OSError:
+            if state.stop_event.is_set():
+                break
+            continue
+        threading.Thread(
+            target=tcp_receiver_thread, args=(state, client_sock, ""), daemon=True
+        ).start()
+
+def handle_incoming_msg(state: SharedState, peer_name: str, text: str) -> None:
+    line = f"[{peer_name}] {text}"
+    is_current = False
+    unread = 0
+    with state.chat_lock:
+        state.chat_histories.setdefault(peer_name, []).append(line)
+        if state.current_partner == peer_name:
+            is_current = True
+        else:
+            unread = state.unread_counts.get(peer_name, 0) + 1
+            state.unread_counts[peer_name] = unread
+    if is_current:
+        show_message(state, line)
+    else:
+        show_message(state, f"[*] New message from {peer_name} ({unread} unread)")</pre>
+    <ul class="explain-list">
+      <li><code>create_tcp_listen_socket</code> (chạy trên <strong>Main</strong> lúc khởi động): IPv4 TCP, <code>SO_REUSEADDR=1</code>, <code>bind(("", port))</code>, backlog <code>16</code>.</li>
+      <li><code>tcp_acceptor_thread</code> (luồng <strong>Acceptor</strong>): gọi <code>accept()</code> trả socket MỚI, spawn ngay <code>tcp_receiver_thread</code> (<code>daemon=True</code>, <code>peer_name=""</code> chờ <code>PEER|</code>/<code>FPEER|</code>).</li>
+      <li><code>handle_incoming_msg</code> (luồng <strong>Receiver</strong>): dùng <code>setdefault</code> tránh <code>KeyError</code>, phân biệt <code>current_partner</code> vs peer khác (tăng <code>unread_counts</code>), gọi <code>show_message</code> ngoài lock.</li>
+    </ul>
+  </div>
+
+  <div class="card code-block" data-part="p2">
+    <div class="fn-head">
+      <h2><code>tcp_chat.py</code> — <code>tcp_receiver_thread</code> (1 luồng / kết nối)</h2>
+      <span class="pill p2">Phần 2 — Phú (TV2) • Luồng Receiver</span>
+    </div>
+    <pre>def tcp_receiver_thread(state: SharedState, sock: socket.socket, peer_name: str = "") -> None:
+    is_file_conn = False
+    try:
+        while not state.stop_event.is_set():
+            cmd = recv_until(sock, b"|", 32)
+            if cmd is None:
+                break
+            if cmd == "PEER":
+                name_buf = recv_until(sock, b"|", 64)
+                if not name_buf:
+                    break
+                peer_name = name_buf
+                with state.chat_lock:
+                    state.active_conns[peer_name] = sock
+            elif cmd == "FPEER":
+                name_buf = recv_until(sock, b"|", 64)
+                if not name_buf:
+                    break
+                peer_name = name_buf
+                is_file_conn = True
+            elif cmd == "MSG":
+                len_str = recv_until(sock, b"|", 16)
+                if len_str is None:
+                    break
+                try:
+                    msg_len = int(len_str)
+                except ValueError:
+                    break
+                if msg_len &lt; 0 or msg_len &gt; 1048576:
+                    break
+                body_bytes = recv_all(sock, msg_len) if msg_len &gt; 0 else b""
+                if body_bytes is None:
+                    break
+                text = body_bytes.decode("utf-8", errors="replace")
+                handle_incoming_msg(state, peer_name or "Unknown", text)
+            elif cmd == "FILE":
+                is_file_conn = True
+                handle_incoming_file(state, sock, peer_name or "Unknown")
+                break
+            elif cmd == "BYE":
+                break
+    finally:
+        try:
+            sock.close()
+        except OSError:
+            pass
+        if not is_file_conn and peer_name:
+            was_current = False
+            with state.chat_lock:
+                if state.active_conns.get(peer_name) is sock:
+                    del state.active_conns[peer_name]
+                if state.current_partner == peer_name:
+                    state.current_partner = ""
+                    was_current = True
+            if was_current and not state.stop_event.is_set():
+                show_message(state, f"[*] {peer_name} da ngat ket noi. Quay ve menu chinh.")</pre>
+    <ul class="explain-list">
+      <li><code>PEER|</code> lưu <code>active_conns[peer_name] = sock</code>; <code>FPEER|</code> chỉ đặt <code>is_file_conn = True</code> để không ghi đè socket chat.</li>
+      <li><code>MSG|</code> giới hạn <code>0 ≤ msg_len ≤ 1048576</code> (1 MiB), đọc bằng <code>recv_all</code>, decode <code>errors="replace"</code>.</li>
+      <li><code>FILE|</code> chuyển sang <code>handle_incoming_file</code> của Thiết rồi <code>break</code>; <code>BYE|</code> <code>break</code>; lệnh lạ bị bỏ qua.</li>
+      <li><code>finally</code> là <strong>nơi duy nhất</strong> gọi <code>sock.close()</code>; kiểm tra <code>is sock</code> để không xóa nhầm socket mới của cùng peer.</li>
+    </ul>
+  </div>
+
+  <div class="card code-block" data-part="p2">
+    <div class="fn-head">
+      <h2><code>tcp_chat.py</code> — <code>cmd_chat</code>, <code>cmd_send_text</code>, <code>cmd_leave</code> &amp; <code>close_all_conns</code></h2>
+      <span class="pill p2">Phần 2 — Phú (TV2) • Luồng Main</span>
+    </div>
+    <pre>def cmd_chat(state: SharedState, target: str) -> None:
+    if not target:
+        show_message(state, "[!] Cu phap: /chat &lt;name|number&gt;")
+        return
+    with state.peers_lock:
+        lookup_name = target
+        if target.isdigit():
+            idx = int(target) - 1
+            lookup_name = state.ordered_peer_names[idx] if 0 &lt;= idx &lt; len(state.ordered_peer_names) else ""
+        info = state.online_peers.get(lookup_name)
+    if info is None:
+        show_message(state, f"[!] Khong tim thay user '{target}' dang online (go /list de xem).")
+        return
+    with state.chat_lock:
+        existing = state.active_conns.get(info.name)
+    if existing is None:
+        s = connect_to_peer(info.ip, info.tcp_port)
+        if s is None:
+            show_message(state, f"[!] Ket noi TCP toi {info.name} that bai (peer co the da tat).")
+            return
+        if not send_all(s, f"PEER|{state.my_name}|".encode("utf-8")):
+            s.close()
+            show_message(state, f"[!] Gui dinh danh toi {info.name} that bai.")
+            return
+        with state.chat_lock:
+            state.active_conns[info.name] = s
+        threading.Thread(target=tcp_receiver_thread, args=(state, s, info.name), daemon=True).start()
+    with state.chat_lock:
+        state.current_partner = info.name
+        state.unread_counts[info.name] = 0
+        history = list(state.chat_histories.get(info.name, []))
+    show_message(state, f"[*] Connected to {info.name} ({info.ip}:{info.tcp_port})")
+    if history:
+        show_message(state, "\n".join(history))
+
+def cmd_send_text(state: SharedState, text: str) -> None:
+    with state.chat_lock:
+        partner = state.current_partner
+        sock = state.active_conns.get(partner) if partner else None
+    if not partner or sock is None:
+        show_message(state, "[!] Ban chua chon nguoi chat. Hay dung /list roi /chat &lt;name&gt;.")
+        return
+    if not send_all(sock, pack_chat_msg(text)):
+        try:
+            sock.shutdown(socket.SHUT_RDWR)
+        except OSError:
+            pass
+        with state.chat_lock:
+            if state.active_conns.get(partner) is sock:
+                del state.active_conns[partner]
+            if state.current_partner == partner:
+                state.current_partner = ""
+        show_message(state, "[!] Gui tin nhan that bai, ket noi co the da dong.")
+        return
+    self_line = f"[{state.my_name}] {text}"
+    with state.chat_lock:
+        state.chat_histories.setdefault(partner, []).append(self_line)
+    show_message(state, self_line)
+
+def cmd_leave(state: SharedState) -> None:
+    with state.chat_lock:
+        partner = state.current_partner
+        sock = state.active_conns.pop(partner, None) if partner else None
+        state.current_partner = ""
+    if not partner:
+        show_message(state, "[*] Ban khong o trong cuoc tro chuyen nao.")
+        return
+    if sock is not None:
+        send_all(sock, b"BYE|")
+        try:
+            sock.shutdown(socket.SHUT_RDWR)
+        except OSError:
+            pass
+    show_message(state, f"[*] Da roi cuoc tro chuyen voi {partner}.")
+
+def close_all_conns(state: SharedState) -> None:
+    with state.chat_lock:
+        socks = list(state.active_conns.values())
+        state.active_conns.clear()
+        state.current_partner = ""
+    for s in socks:
+        send_all(s, b"BYE|")
+        try:
+            s.shutdown(socket.SHUT_RDWR)
+        except OSError:
+            pass</pre>
+    <ul class="explain-list">
+      <li><code>cmd_chat</code>: tra <code>peers_lock</code>, tái sử dụng socket nếu đã có trong <code>active_conns</code>, sao chép <code>list(history)</code> để in ngoài lock, reset <code>unread_counts[info.name] = 0</code>.</li>
+      <li><code>cmd_send_text</code>: lấy <code>partner, sock</code> trong lock rồi gọi <code>send_all</code> ngoài lock để không chặn receiver khi mạng chậm.</li>
+      <li><code>cmd_leave</code> &amp; <code>close_all_conns</code>: chỉ gửi <code>b"BYE|"</code> và <code>shutdown(SHUT_RDWR)</code> đánh thức receiver tự gọi <code>close()</code>.</li>
+    </ul>
+  </div>
+
+  <!-- ===== PHẦN 3: file_transfer.py ===== -->
+  <div class="card code-block" data-part="p3">
+    <div class="fn-head">
+      <h2><code>file_transfer.py</code> — Truyền file nhị phân song song với chat</h2>
+      <span class="pill p3">Phần 3 — Thiết (TV3) • Luồng File sender &amp; Receiver</span>
+    </div>
+    <pre>def _clean_filename(raw_name: str) -> str:
+    name = os.path.basename(raw_name.replace("\\", "/"))
+    if not name or name in (".", ".."):
+        return "received_file.bin"
+    return name
+
+def file_sender_thread(state: SharedState, ip: str, port: int,
+                       partner_name: str, filepath: str) -> None:
+    if not os.path.isfile(filepath):
+        show_message(state, f"[!] Khong tim thay file: {filepath}")
+        return
+    try:
+        total_size = os.path.getsize(filepath)
+    except OSError:
+        show_message(state, f"[!] Khong doc duoc kich thuoc file: {filepath}")
+        return
+    filename = _clean_filename(filepath)
+    fsock = connect_to_peer(ip, port)
+    if fsock is None:
+        show_message(state, f"[!] Khong ket noi duoc toi {partner_name} de gui file.")
+        return
+    try:
+        hdr = f"FPEER|{state.my_name}|".encode("utf-8") + pack_file_header(filename, total_size)
+        if not send_all(fsock, hdr):
+            return
+        sent_bytes, next_milestone, ok = 0, 20, True
+        with open(filepath, "rb") as fin:
+            while sent_bytes &lt; total_size:
+                chunk = fin.read(8192)
+                if not chunk or not send_all(fsock, chunk):
+                    ok = False
+                    break
+                sent_bytes += len(chunk)
+                if total_size &gt; 0:
+                    pct = (sent_bytes * 100) // total_size
+                    if pct &gt;= next_milestone and next_milestone &lt; 100:
+                        show_message(state, f"[*] Gui {filename}: {pct}%")
+                        next_milestone += 20
+        if ok and sent_bytes == total_size:
+            show_message(state, f"[*] Gui xong {filename} (100% Done).")
+        else:
+            show_message(state, f"[!] Truyen file {filename} bi gian doan!")
+    finally:
+        try:
+            fsock.close()
+        except OSError:
+            pass
+
+def cmd_send_file(state: SharedState, filepath: str) -> None:
+    if not filepath:
+        show_message(state, "[!] Cu phap: /send &lt;duong_dan_file&gt;")
+        return
+    with state.chat_lock:
+        partner = state.current_partner
+    if not partner:
+        show_message(state, "[!] Hay /chat &lt;name&gt; truoc khi gui file.")
+        return
+    with state.peers_lock:
+        info = state.online_peers.get(partner)
+    if info is None:
+        show_message(state, f"[!] {partner} hien da offline.")
+        return
+    threading.Thread(
+        target=file_sender_thread, args=(state, info.ip, info.tcp_port, partner, filepath), daemon=True
+    ).start()
+
+def handle_incoming_file(state: SharedState, sock: socket.socket, sender_name: str) -> None:
+    raw_name = recv_until(sock, b"|", 260)
+    size_str = recv_until(sock, b"|", 32)
+    if raw_name is None or size_str is None:
+        return
+    try:
+        file_size = int(size_str)
+    except ValueError:
+        return
+    if file_size &lt; 0:
+        return
+    safe_name = _clean_filename(raw_name)
+    os.makedirs("downloads", exist_ok=True)
+    save_path = os.path.join("downloads", safe_name)
+    received, ok = 0, True
+    try:
+        with open(save_path, "wb") as fout:
+            while received &lt; file_size:
+                to_read = min(8192, file_size - received)
+                try:
+                    chunk = sock.recv(to_read)
+                except OSError:
+                    ok = False
+                    break
+                if not chunk:
+                    ok = False
+                    break
+                fout.write(chunk)
+                received += len(chunk)
+    except OSError:
+        ok = False
+    if ok and received == file_size:
+        show_message(state, f"[*] Da luu file thanh cong: downloads/{safe_name} (100%).")
+    else:
+        try:
+            if os.path.exists(save_path):
+                os.remove(save_path)
+        except OSError:
+            pass
+        show_message(state, f"[!] Nhan file {safe_name} bi gian doan. Da xoa file tai do.")</pre>
+    <ul class="explain-list">
+      <li><code>_clean_filename</code>: chuẩn hóa dấu <code>\</code> → <code>/</code> rồi cắt <code>os.path.basename()</code> để chống Path Traversal (<code>../../</code>).</li>
+      <li>Đọc/ghi nhị phân theo chunk <strong>8192 byte</strong> (8 KB), không nạp hết file vào RAM.</li>
+      <li>Khi nhận, luôn dùng <code>min(8192, file_size - received)</code> và chỉ gọi <code>os.remove(save_path)</code> <strong>sau khi</strong> khối <code>with open</code> đã đóng file (tránh lỗi lock trên Windows).</li>
+    </ul>
+  </div>
+
+  <!-- ===== PHẦN 3: ui_console.py ===== -->
+  <div class="card code-block" data-part="p3">
+    <div class="fn-head">
+      <h2><code>ui_console.py</code> — Giao diện Console không vỡ dòng</h2>
+      <span class="pill p3">Phần 3 — Thiết (TV3)</span>
+    </div>
+    <pre>PROMPT = "&gt; "
+CLEAR_LINE = "\r\033[K"
+
+if os.name == "nt":
+    import msvcrt
+
+    def setup_console():
+        os.system("")  # Bật ANSI escape trên Windows Console
+        if hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        return None
+
+    def restore_terminal(_old):
+        pass
+
+    def read_single_key():
+        ch = msvcrt.getwch()
+        if ch in ("\x00", "\xe0"):
+            msvcrt.getwch()  # Bỏ mã thứ 2 của phím mũi tên / F1..F12
+            return None
+        return ch
+else:
+    import termios, tty
+
+    def setup_console():
+        old = termios.tcgetattr(sys.stdin)
+        tty.setcbreak(sys.stdin.fileno())
+        return old
+
+    def restore_terminal(old):
+        if old is not None:
+            termios.tcsetattr(sys.stdin, termios.TCSADRAIN, old)
+
+    def read_single_key():
+        ch = sys.stdin.read(1)
+        if ch == "\x1b":
+            sys.stdin.read(2)
+            return None
+        return ch
+
+def show_message(state: SharedState, line: str) -> None:
+    with state.screen_lock:
+        sys.stdout.write(CLEAR_LINE)
+        sys.stdout.write(line + "\n")
+        sys.stdout.write(PROMPT + state.input_buffer)
+        sys.stdout.flush()</pre>
+    <ul class="explain-list">
+      <li><code>CLEAR_LINE = "\r\033[K"</code>: đưa con trỏ về đầu dòng (<code>\r</code>) và xóa tới cuối dòng (ANSI <code>\033[K</code>).</li>
+      <li>Trên Windows phải gọi <code>os.system("")</code> để CMD/PowerShell hiểu mã ANSI; phím đặc biệt gửi 2 mã bắt đầu bằng <code>\x00</code> hoặc <code>\xe0</code> nên đọc bỏ mã thứ 2.</li>
+      <li>Trên Linux/macOS dùng <code>tty.setcbreak</code> và bắt buộc gọi <code>restore_terminal(old)</code> lúc thoát để terminal không bị lỗi hiển thị.</li>
+      <li><code>show_message</code> khóa <code>screen_lock</code> để 2 luồng nền không in đan xen nhau làm hỏng dòng nhập.</li>
+    </ul>
+  </div>
+
+  <!-- ===== PHẦN 3: lanchat.py ===== -->
+  <div class="card code-block" data-part="p3">
+    <div class="fn-head">
+      <h2><code>lanchat.py</code> — Điểm chạy chính tích hợp cả 3 thành viên</h2>
+      <span class="pill p3">Phần 3 — Thiết (TV3) • Main thread</span>
+    </div>
+    <pre>def dispatch_line(state: SharedState, raw_line: str) -> None:
+    line = raw_line.strip()
+    if not line:
+        return
+    if not line.startswith("/"):
+        cmd_send_text(state, raw_line)
+        return
+    if line == "/list": cmd_list(state)
+    elif line == "/help": print_help(state)
+    elif line == "/leave": cmd_leave(state)
+    elif line == "/quit": state.stop_event.set()
+    elif line == "/chat": show_message(state, "[!] Cu phap: /chat &lt;name|number&gt;")
+    elif line == "/send": show_message(state, "[!] Cu phap: /send &lt;duong_dan_file&gt;")
+    elif line == "/status": show_message(state, "[!] Cu phap: /status &lt;online|away&gt;")
+    elif line.startswith("/chat "): cmd_chat(state, line[6:].strip())
+    elif line.startswith("/send "): cmd_send_file(state, line[6:].strip())
+    elif line.startswith("/status "): cmd_status(state, line[8:].strip())
+    else: show_message(state, "[!] Lenh khong hop le. Go /help de xem danh sach lenh.")
+
+def main() -> None:
+    # argparse: --name, --port (5000), --bcast (255.255.255.255), --udp-port (9999)
+    state = SharedState(args.name, args.port, args.udp_port, args.bcast)
+    try:
+        udp_sock = create_udp_socket(state.udp_port)
+        tcp_listen = create_tcp_listen_socket(state.my_tcp_port)
+    except OSError as e:
+        print(f"[!] Khoi tao socket that bai: {e}")
+        return
+    old_settings = setup_console()
+    threading.Thread(target=udp_broadcaster_thread, args=(state, udp_sock), daemon=True).start()
+    threading.Thread(target=udp_listener_thread, args=(state, udp_sock), daemon=True).start()
+    threading.Thread(target=udp_timeout_thread, args=(state,), daemon=True).start()
+    threading.Thread(target=tcp_acceptor_thread, args=(state, tcp_listen), daemon=True).start()
+    # Vòng lặp đọc từng phím với screen_lock, xử lý Enter / Backspace / Ctrl+C ('\x03')
+    try:
+        while not state.stop_event.is_set():
+            ch = read_single_key()
+            ...
+            if entered is not None:
+                dispatch_line(state, entered)
+    finally:
+        state.stop_event.set()
+        close_all_conns(state)
+        for s in (udp_sock, tcp_listen):
+            try:
+                s.close()
+            except OSError:
+                pass
+        restore_terminal(old_settings)
+        print("\n[*] Da thoat chuong trinh.")</pre>
+    <ul class="explain-list">
+      <li><code>dispatch_line</code>: dòng bắt đầu bằng <code>/</code> là câu lệnh CLI; dòng bình thường được chuyển cho <code>cmd_send_text(state, raw_line)</code>.</li>
+      <li>Khởi tạo cả <code>udp_sock</code> và <code>tcp_listen</code> <strong>trước</strong> khi tạo 4 luồng nền để bắt lỗi cổng bận ngay lập tức.</li>
+      <li>Khối <code>finally</code> đảm bảo dọn dẹp theo đúng thứ tự: <code>stop_event.set()</code> → <code>close_all_conns(state)</code> → đóng <code>udp_sock</code> và <code>tcp_listen</code> → <code>restore_terminal(old_settings)</code>.</li>
+    </ul>
+  </div>
+
+</section>
+
+<!-- ===================== TAB 4: CÂU HỎI VẤN ĐÁP ===================== -->
+<section id="tab-qa" class="tab-panel">
+  <div class="card">
+    <h2>Ngân hàng 40 câu hỏi vấn đáp toàn đồ án (Phần 1 • Phần 2 • Phần 3)</h2>
+    <p class="muted">Bấm vào từng câu để mở/đóng đáp án gợi ý. Có thể lọc riêng từng phần của Linh, Phú hoặc Thiết.</p>
+    <div class="filter-bar" id="qa-filter">
+      <button class="btn active-filter" data-part="all">Tất cả (40)</button>
+      <button class="btn" data-part="p1">Phần 1 — Linh (10)</button>
+      <button class="btn" data-part="p2">Phần 2 — Phú (20)</button>
+      <button class="btn" data-part="p3">Phần 3 — Thiết (10)</button>
+      <button class="btn primary" id="qa-expand">Mở tất cả</button>
+      <button class="btn" id="qa-collapse">Thu gọn tất cả</button>
+    </div>
+
+    <div id="qa-list">
+      <!-- ===== 10 CÂU PHẦN 1 (LINH) ===== -->
+      <div class="qa-item" data-part="p1">
+        <button class="qa-q"><span><span class="qa-tag p1">Phần 1</span>1. Vì sao đồ án dùng cả UDP lẫn TCP mà không dùng 1 giao thức duy nhất?</span><span class="chev">▶</span></button>
+        <div class="qa-a">UDP nhanh, nhẹ và hỗ trợ broadcast để phát <code>HELLO|</code> điểm danh mỗi 3s (mất 1–2 gói không sao vì 3s sau lại có gói mới). TCP hướng kết nối, tin cậy, đúng thứ tự nên phù hợp để truyền tin nhắn chat (<code>MSG|</code>) và file (<code>FILE|</code>) không được mất dữ liệu.</div>
+      </div>
+      <div class="qa-item" data-part="p1">
+        <button class="qa-q"><span><span class="qa-tag p1">Phần 1</span>2. Vì sao <code>SO_REUSEADDR</code>, <code>SO_REUSEPORT</code> và <code>SO_BROADCAST</code> phải đặt TRƯỚC <code>bind()</code>?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Hệ điều hành áp dụng tùy chọn dùng chung cổng (<code>SO_REUSEADDR</code> / <code>SO_REUSEPORT</code>) ngay tại thời điểm thực thi <code>bind()</code>. Đặt sau <code>bind()</code> sẽ không có tác dụng và các tiến trình chạy trên cùng máy sẽ bị lỗi <em>Address already in use</em> ở cổng 9999.</div>
+      </div>
+      <div class="qa-item" data-part="p1">
+        <button class="qa-q"><span><span class="qa-tag p1">Phần 1</span>3. Vì sao <code>udp_discovery.py</code> dùng <code>time.monotonic()</code> thay vì <code>time.time()</code> để đo timeout 10s?</span><span class="chev">▶</span></button>
+        <div class="qa-a"><code>time.monotonic()</code> là đồng hồ đơn điệu luôn tăng đều, không bị nhảy lùi hay nhảy tới khi đồng hồ hệ thống đổi giờ (do NTP hoặc người dùng chỉnh). Nhờ đó phép tính <code>now - last_seen &gt; 10.0</code> luôn chính xác.</div>
+      </div>
+      <div class="qa-item" data-part="p1">
+        <button class="qa-q"><span><span class="qa-tag p1">Phần 1</span>4. Vì sao <code>udp_broadcaster_thread</code> dùng <code>stop_event.wait(3.0)</code> thay vì <code>time.sleep(3.0)</code>?</span><span class="chev">▶</span></button>
+        <div class="qa-a"><code>time.sleep(3.0)</code> bắt luồng phải ngủ đủ 3 giây mới kiểm tra được cờ dừng. <code>stop_event.wait(3.0)</code> sẽ thức dậy <strong>ngay lập tức</strong> và trả về <code>True</code> ngay khi người dùng gõ <code>/quit</code> gọi <code>stop_event.set()</code>.</div>
+      </div>
+      <div class="qa-item" data-part="p1">
+        <button class="qa-q"><span><span class="qa-tag p1">Phần 1</span>5. Vì sao <code>udp_listener_thread</code> bỏ qua gói có <code>p_name == state.my_name and p_port == state.my_tcp_port</code>?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Khi gửi UDP broadcast, chính socket của máy mình cũng nhận lại gói đó. Điều kiện này giúp lọc bỏ bản tin của bản thân để không tự hiển thị chính mình trong danh sách <code>/list</code>.</div>
+      </div>
+      <div class="qa-item" data-part="p1">
+        <button class="qa-q"><span><span class="qa-tag p1">Phần 1</span>6. Trong <code>udp_timeout_thread</code>, vì sao phải viết <code>for name in list(state.online_peers.keys()):</code>?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Bên trong vòng lặp có lệnh <code>del state.online_peers[name]</code>. Nếu duyệt trực tiếp <code>state.online_peers.keys()</code> mà vừa duyệt vừa xóa, Python sẽ ném <code>RuntimeError: dictionary changed size during iteration</code>.</div>
+      </div>
+      <div class="qa-item" data-part="p1">
+        <button class="qa-q"><span><span class="qa-tag p1">Phần 1</span>7. Biến <code>state.ordered_peer_names</code> trong <code>cmd_list</code> dùng để làm gì?</span><span class="chev">▶</span></button>
+        <div class="qa-a"><code>cmd_list</code> sắp xếp tên online bằng <code>sorted()</code> và lưu thứ tự vào <code>ordered_peer_names</code>. Nhờ đó khi người dùng gõ <code>/chat 2</code>, <code>cmd_chat</code> của TV2 tra đúng <code>ordered_peer_names[1]</code> khớp với số thứ tự vừa hiển thị.</div>
+      </div>
+      <div class="qa-item" data-part="p1">
+        <button class="qa-q"><span><span class="qa-tag p1">Phần 1</span>8. Vì sao <code>recv_until</code> trong <code>protocol.py</code> phải đọc từng byte <code>sock.recv(1)</code>?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Vì TCP là luồng byte liên tục: nếu đọc cả cục <code>recv(64)</code> để tìm dấu <code>|</code>, ta có thể đọc lố sang phần nội dung tin nhắn hoặc gói tiếp theo. Đọc từng byte đảm bảo dừng chính xác ngay sau dấu phân cách <code>|</code>.</div>
+      </div>
+      <div class="qa-item" data-part="p1">
+        <button class="qa-q"><span><span class="qa-tag p1">Phần 1</span>9. Vì sao <code>recv_all(sock, length)</code> phải dùng vòng lặp <code>while len(buf) &lt; length:</code>?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Hàm <code>sock.recv(n)</code> chỉ đảm bảo trả về <strong>tối đa</strong> <code>n</code> byte (có thể ít hơn khi mạng chia mảnh). Vòng lặp gọi <code>recv(length - len(buf))</code> giúp gom đủ chính xác <code>length</code> byte chống cắt gói TCP.</div>
+      </div>
+      <div class="qa-item" data-part="p1">
+        <button class="qa-q"><span><span class="qa-tag p1">Phần 1</span>10. Vì sao <code>connect_to_peer</code> đặt <code>settimeout(5.0)</code> trước <code>connect()</code> rồi gọi <code>settimeout(None)</code> sau đó?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Để nếu peer offline hoặc bị chặn firewall thì <code>connect()</code> báo lỗi sau 5s thay vì treo lâu. Sau khi bắt tay xong, trả về <code>settimeout(None)</code> (blocking) để luồng receiver chờ tin bình thường mà không tự ngắt mỗi 5 giây.</div>
+      </div>
+
+      <!-- ===== 20 CÂU CỐT LÕI PHẦN 2 (PHÚ) ===== -->
+      <div class="qa-item" data-part="p2">
+        <button class="qa-q"><span><span class="qa-tag p2">Phần 2</span>11. Vì sao trong <code>tcp_chat.py</code> có 2 biến socket: <code>listen_sock</code> và <code>client_sock</code>?</span><span class="chev">▶</span></button>
+        <div class="qa-a"><code>listen_sock</code> đứng cố định ở cổng lắng nghe (vd 5001) để đón kết nối mới qua <code>accept()</code>. Mỗi lần có peer gọi tới, <code>accept()</code> tạo ra <code>client_sock</code> mới để trao đổi riêng với peer đó, còn <code>listen_sock</code> tiếp tục lắng nghe người khác.</div>
+      </div>
+      <div class="qa-item" data-part="p2">
+        <button class="qa-q"><span><span class="qa-tag p2">Phần 2</span>12. Vì sao <code>accept()</code> phải đặt ở một luồng riêng thay vì chạy trong hàm <code>main</code>?</span><span class="chev">▶</span></button>
+        <div class="qa-a"><code>accept()</code> là hàm blocking. Nếu đặt ở <code>main</code>, chương trình sẽ treo chờ kết nối và người dùng không thể gõ lệnh hay nhắn tin được.</div>
+      </div>
+      <div class="qa-item" data-part="p2">
+        <button class="qa-q"><span><span class="qa-tag p2">Phần 2</span>13. Vì sao mỗi kết nối TCP cần một <code>tcp_receiver_thread</code> riêng?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Vì <code>recv()</code> cũng blocking. Mỗi kết nối 1 luồng receiver giúp nhiều peer gửi tin cùng lúc không chặn nhau, và acceptor quay lại <code>accept()</code> ngay.</div>
+      </div>
+      <div class="qa-item" data-part="p2">
+        <button class="qa-q"><span><span class="qa-tag p2">Phần 2</span>14. Vì sao ngay sau khi <code>connect_to_peer()</code> thành công phải gửi <code>PEER|my_name|</code>?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Phía gọi <code>accept()</code> chỉ nhận được <code>client_sock</code> và <code>(IP, port)</code>, không biết tên người gọi (nhất là khi test nhiều cửa sổ trên 1 máy đều là <code>127.0.0.1</code>). Gửi <code>PEER|&lt;tên&gt;|</code> giúp bên nhận lưu đúng khóa <code>active_conns[peer_name]</code>.</div>
+      </div>
+      <div class="qa-item" data-part="p2">
+        <button class="qa-q"><span><span class="qa-tag p2">Phần 2</span>15. Khác nhau giữa thẻ <code>PEER|</code> và <code>FPEER|</code>? Tại sao phải tách ra?</span><span class="chev">▶</span></button>
+        <div class="qa-a"><code>PEER|</code> lưu socket chat vào <code>active_conns[peer_name]</code>. <code>FPEER|</code> đặt <code>is_file_conn = True</code> và <strong>không</strong> lưu vào <code>active_conns</code>, để khi gửi xong file và đóng socket file không làm đứt cuộc chat đang mở.</div>
+      </div>
+      <div class="qa-item" data-part="p2">
+        <button class="qa-q"><span><span class="qa-tag p2">Phần 2</span>16. Vì sao trong nhánh <code>MSG</code> có kiểm tra <code>msg_len &lt; 0 or msg_len &gt; 1048576</code>?</span><span class="chev">▶</span></button>
+        <div class="qa-a">1048576 byte = <strong>1 MiB</strong>. Giới hạn này chống gói tin lỗi hoặc độc hại khai báo độ dài âm/quá lớn làm <code>recv_all</code> chiếm hết RAM hoặc treo chương trình.</div>
+      </div>
+      <div class="qa-item" data-part="p2">
+        <button class="qa-q"><span><span class="qa-tag p2">Phần 2</span>17. Vì sao dùng <code>body_bytes.decode("utf-8", errors="replace")</code>?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Nếu nhận nhầm byte không phải UTF-8 hợp lệ, <code>decode()</code> mặc định sẽ ném <code>UnicodeDecodeError</code> làm sập luồng receiver. <code>errors="replace"</code> biến byte lỗi thành ký tự thay thế (<code>&#xFFFD;</code>).</div>
+      </div>
+      <div class="qa-item" data-part="p2">
+        <button class="qa-q"><span><span class="qa-tag p2">Phần 2</span>18. Vì sao độ dài trong <code>MSG|&lt;len&gt;|&lt;text&gt;</code> phải tính theo byte UTF-8?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Tiếng Việt có dấu chiếm nhiều byte (ví dụ <code>"Phú"</code> có 3 ký tự nhưng dài <strong>4 byte</strong> UTF-8). Đếm theo byte giúp <code>recv_all()</code> đọc khớp hoàn toàn, không bị thiếu byte cuối.</div>
+      </div>
+      <div class="qa-item" data-part="p2">
+        <button class="qa-q"><span><span class="qa-tag p2">Phần 2</span>19. Vì sao trong khối <code>finally</code> phải kiểm tra <code>if state.active_conns.get(peer_name) is sock:</code>?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Nếu peer vừa kết nối lại bằng socket mới rồi receiver của socket cũ mới kết thúc, kiểm tra định danh <code>is sock</code> giúp không xóa nhầm socket mới đang hoạt động.</div>
+      </div>
+      <div class="qa-item" data-part="p2">
+        <button class="qa-q"><span><span class="qa-tag p2">Phần 2</span>20. Vì sao chỉ receiver mới gọi <code>sock.close()</code>, còn <code>cmd_leave</code> gọi <code>sock.shutdown(SHUT_RDWR)</code>?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Nguyên tắc 1 nơi sở hữu/đóng socket tránh đóng trùng. <code>shutdown(SHUT_RDWR)</code> đánh thức luồng receiver đang chặn ở <code>recv()</code> thoát vòng lặp và tự gọi <code>sock.close()</code> sạch sẽ trong <code>finally</code>.</div>
+      </div>
+      <div class="qa-item" data-part="p2">
+        <button class="qa-q"><span><span class="qa-tag p2">Phần 2</span>21. Vì sao <code>show_message(state, ...)</code> luôn gọi bên ngoài khối <code>with state.chat_lock:</code>?</span><span class="chev">▶</span></button>
+        <div class="qa-a"><code>show_message</code> bên trong cần xin <code>screen_lock</code>. Gọi ngoài <code>chat_lock</code> giúp giữ lock ngắn nhất và tránh giữ 2 lock lồng nhau (giảm nguy cơ deadlock).</div>
+      </div>
+      <div class="qa-item" data-part="p2">
+        <button class="qa-q"><span><span class="qa-tag p2">Phần 2</span>22. Vì sao <code>cmd_send_text</code> lấy <code>partner, sock</code> trong lock nhưng gọi <code>send_all</code> ngoài lock?</span><span class="chev">▶</span></button>
+        <div class="qa-a"><code>send_all</code> là I/O mạng có thể bị chậm nếu đầu kia không đọc kịp. Nhả lock trước khi gửi giúp không chặn các luồng receiver khác cập nhật <code>chat_histories</code> hay <code>active_conns</code>.</div>
+      </div>
+      <div class="qa-item" data-part="p2">
+        <button class="qa-q"><span><span class="qa-tag p2">Phần 2</span>23. Vì sao trong <code>cmd_chat</code> lại sao chép <code>history = list(state.chat_histories.get(info.name, []))</code>?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Để in lịch sử bên ngoài <code>chat_lock</code> một cách an toàn mà không bị luồng receiver sửa đổi list gốc trong lúc đang <code>"\n".join(history)</code>.</div>
+      </div>
+      <div class="qa-item" data-part="p2">
+        <button class="qa-q"><span><span class="qa-tag p2">Phần 2</span>24. Nếu Linh đã <code>/chat Phu</code> trước, khi Phú gõ <code>/chat Linh</code> có tạo kết nối TCP mới không?</span><span class="chev">▶</span></button>
+        <div class="qa-a"><strong>Không.</strong> Socket đã được lưu trong <code>active_conns["Linh"]</code> khi nhận gói <code>PEER|Linh|</code>, nên <code>cmd_chat</code> tái sử dụng luôn kết nối sẵn có, chỉ đổi <code>current_partner</code> và reset unread.</div>
+      </div>
+      <div class="qa-item" data-part="p2">
+        <button class="qa-q"><span><span class="qa-tag p2">Phần 2</span>25. Khi đang chạy <code>lanchat.py</code> và chat với 2 người, tiến trình có tổng cộng bao nhiêu luồng?</span><span class="chev">▶</span></button>
+        <div class="qa-a"><strong>7 luồng:</strong> 1 <code>main</code> + 3 UDP (broadcaster, listener, timeout) + 1 <code>tcp_acceptor_thread</code> + 2 <code>tcp_receiver_thread</code> (chưa tính <code>file_sender_thread</code> nếu đang gửi file).</div>
+      </div>
+      <div class="qa-item" data-part="p2">
+        <button class="qa-q"><span><span class="qa-tag p2">Phần 2</span>26. Khi peer tắt đột ngột (<code>Ctrl+C</code>), <code>sock.recv()</code> xử lý thế nào?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Đóng lịch sự (FIN) thì <code>recv()</code> trả <code>b""</code>; tắt đột ngột/rớt mạng (RST) thì ném <code>ConnectionResetError</code> (lớp con của <code>OSError</code>). <code>recv_until</code>/<code>recv_all</code> trả <code>None</code> để receiver tự dọn sạch trong <code>finally</code> không crash.</div>
+      </div>
+      <div class="qa-item" data-part="p2">
+        <button class="qa-q"><span><span class="qa-tag p2">Phần 2</span>27. Đặt <code>daemon=True</code> cho các luồng nền có tác dụng gì?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Luồng daemon tự động kết thúc khi luồng <code>main</code> thoát, giúp chương trình tắt sạch ngay lập tức sau <code>/quit</code> mà không bị treo chờ luồng nền.</div>
+      </div>
+      <div class="qa-item" data-part="p2">
+        <button class="qa-q"><span><span class="qa-tag p2">Phần 2</span>28. <code>state.stop_event</code> được dùng ra sao khi <code>/quit</code>?</span><span class="chev">▶</span></button>
+        <div class="qa-a"><code>lanchat.py</code> gọi <code>stop_event.set()</code>, gọi <code>close_all_conns</code> và đóng <code>udp_sock</code>/<code>tcp_listen</code>. Các vòng lặp thấy <code>stop_event.is_set()</code> sẽ thoát sạch và receiver không in thông báo mất kết nối nữa.</div>
+      </div>
+      <div class="qa-item" data-part="p2">
+        <button class="qa-q"><span><span class="qa-tag p2">Phần 2</span>29. Nếu bỏ <code>with state.chat_lock:</code> thì có thể gặp những lỗi gì?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Xảy ra race condition khi nhiều luồng cùng sửa/đọc <code>active_conns</code>, <code>chat_histories</code>, <code>unread_counts</code> (dẫn đến mất tin chưa đọc, sai <code>current_partner</code>, hoặc <code>RuntimeError: dictionary changed size during iteration</code>).</div>
+      </div>
+      <div class="qa-item" data-part="p2">
+        <button class="qa-q"><span><span class="qa-tag p2">Phần 2</span>30. Nếu receiver nhận lệnh lạ không có trong danh sách (vd <code>ABC|</code>) thì chuyện gì xảy ra?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Do chuỗi <code>if/elif</code> không có nhánh <code>else</code>, lệnh lạ bị bỏ qua và vòng lặp tiếp tục đọc <code>recv_until(sock, b"|", 32)</code> ở lần lặp kế tiếp.</div>
+      </div>
+
+      <!-- ===== 10 CÂU PHẦN 3 (THIẾT) ===== -->
+      <div class="qa-item" data-part="p3">
+        <button class="qa-q"><span><span class="qa-tag p3">Phần 3</span>31. Vì sao gửi file phải mở cả luồng riêng (<code>file_sender_thread</code>) VÀ kết nối TCP riêng (<code>FPEER|</code>)?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Luồng riêng giúp người dùng vẫn gõ phím/chat trong khi đang gửi file lớn. Kết nối TCP riêng gắn thẻ <code>FPEER|</code> giúp byte dữ liệu file không chen lẫn với gói <code>MSG|</code> và khi đóng socket file cũng không làm đứt socket chat.</div>
+      </div>
+      <div class="qa-item" data-part="p3">
+        <button class="qa-q"><span><span class="qa-tag p3">Phần 3</span>32. Vì sao <code>file_transfer.py</code> đọc/ghi theo chunk <code>8192</code> byte (8 KB) thay vì đọc hết file 1 lần?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Đọc hết file vào RAM (<code>fin.read()</code>) sẽ gây tràn bộ nhớ khi gửi file lớn (vài trăm MB hoặc GB). Chia nhỏ 8 KB giúp giữ RAM ổn định và dễ tính toán phần trăm tiến độ (20%, 40%, 60%, 80%, 100%).</div>
+      </div>
+      <div class="qa-item" data-part="p3">
+        <button class="qa-q"><span><span class="qa-tag p3">Phần 3</span>33. Hàm <code>_clean_filename</code> chống lỗ hổng bảo mật nào?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Chống <strong>Path Traversal</strong>: nếu kẻ gửi cố tình đặt tên file là <code>../../system.dll</code> hoặc <code>C:\Windows\a.exe</code>, việc đổi <code>\</code> thành <code>/</code> rồi gọi <code>os.path.basename()</code> chỉ giữ lại tên file thuần, đảm bảo luôn lưu trong thư mục <code>downloads/</code>.</div>
+      </div>
+      <div class="qa-item" data-part="p3">
+        <button class="qa-q"><span><span class="qa-tag p3">Phần 3</span>34. Trong <code>handle_incoming_file</code>, vì sao phải gọi <code>os.remove(save_path)</code> SAU khi thoát khối <code>with open(...)</code>?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Trên Windows, một file đang mở không thể bị xóa (ném <code>PermissionError</code>). Đặt <code>os.remove()</code> sau khối <code>with open</code> đảm bảo file đã được đóng hoàn toàn trước khi xóa file tải dở.</div>
+      </div>
+      <div class="qa-item" data-part="p3">
+        <button class="qa-q"><span><span class="qa-tag p3">Phần 3</span>35. Vì sao khi nhận file lại viết <code>to_read = min(8192, file_size - received)</code>?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Để ở mảnh cuối cùng (khi phần còn lại nhỏ hơn 8192 byte) chương trình chỉ đọc đúng số byte còn thiếu của file, không đọc thừa sang dữ liệu phía sau (nếu có).</div>
+      </div>
+      <div class="qa-item" data-part="p3">
+        <button class="qa-q"><span><span class="qa-tag p3">Phần 3</span>36. Hàm <code>show_message(state, line)</code> giải quyết bài toán "vừa gõ vừa nhận tin" bằng cách nào?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Khóa <code>screen_lock</code>, ghi <code>\r\033[K</code> để xóa dòng nhập hiện tại, in dòng tin mới + <code>\n</code>, rồi vẽ lại <code>"&gt; " + state.input_buffer</code> và <code>flush()</code>. Nhờ vậy chữ người dùng đang gõ dở không bị mất hay vỡ dòng.</div>
+      </div>
+      <div class="qa-item" data-part="p3">
+        <button class="qa-q"><span><span class="qa-tag p3">Phần 3</span>37. Vì sao <code>setup_console()</code> trên Windows phải gọi <code>os.system("")</code>?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Mẹo để kích hoạt chế độ Virtual Terminal (hỗ trợ mã điều khiển ANSI như <code>\033[K</code>) trên Windows CMD/PowerShell mặc định, nếu không màn hình sẽ in thô ký tự <code>←[K</code>.</div>
+      </div>
+      <div class="qa-item" data-part="p3">
+        <button class="qa-q"><span><span class="qa-tag p3">Phần 3</span>38. Vì sao <code>read_single_key()</code> trên Windows kiểm tra <code>if ch in ("\x00", "\xe0"): msvcrt.getwch()</code>?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Các phím đặc biệt (mũi tên, F1–F12, Home/End) trên Windows gửi chuỗi <strong>2 mã</strong> liên tiếp bắt đầu bằng <code>\x00</code> hoặc <code>\xe0</code>. Đọc bỏ mã thứ 2 giúp không bị in nhầm ký tự rác (như <code>H</code>, <code>P</code>, <code>K</code>, <code>M</code>) vào ô chat.</div>
+      </div>
+      <div class="qa-item" data-part="p3">
+        <button class="qa-q"><span><span class="qa-tag p3">Phần 3</span>39. Vì sao trên Linux/macOS phải gọi <code>restore_terminal(old_settings)</code> trong khối <code>finally</code> của <code>lanchat.py</code>?</span><span class="chev">▶</span></button>
+        <div class="qa-a">Lúc khởi động, <code>tty.setcbreak()</code> đổi terminal sang chế độ đọc từng phím không đợi Enter. Khi thoát phải khôi phục lại thuộc tính cũ bằng <code>termios.tcsetattr</code>, nếu không shell của người dùng sẽ bị lỗi hiển thị ký tự.</div>
+      </div>
+      <div class="qa-item" data-part="p3">
+        <button class="qa-q"><span><span class="qa-tag p3">Phần 3</span>40. Trình tự dọn dẹp trong khối <code>finally</code> của <code>lanchat.py</code> khi thoát là gì?</span><span class="chev">▶</span></button>
+        <div class="qa-a">1) <code>state.stop_event.set()</code> báo mọi luồng dừng → 2) <code>close_all_conns(state)</code> gửi <code>BYE|</code> và <code>shutdown</code> các kết nối TCP chat → 3) đóng <code>udp_sock</code> và <code>tcp_listen</code> (đánh thức <code>recvfrom</code>/<code>accept</code>) → 4) <code>restore_terminal(old_settings)</code>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TAB 5: TRẮC NGHIỆM ===================== -->
+<section id="tab-quiz" class="tab-panel">
+  <div class="scorebar">
+    <div class="score-stats">
+      <span class="ok">✔ Đúng: <span id="st-correct">0</span></span>
+      <span class="bad">✘ Sai: <span id="st-wrong">0</span></span>
+      <span>Đã làm: <span id="st-done">0</span> / <span id="st-total">0</span></span>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="toolbar" style="margin:0">
+      <select class="btn" id="topic-filter" aria-label="Lọc theo chủ đề">
+        <option value="ALL">Tất cả chủ đề (100 câu)</option>
+      </select>
+      <button class="btn primary" id="btn-shuffle">Xáo trộn câu hỏi</button>
+      <button class="btn" id="btn-reset">Làm lại</button>
+    </div>
+  </div>
+  <div id="quiz-container"></div>
+</section>
+
+</main>
+
+<footer>
+  Ôn thi vấn đáp toàn đồ án LAN Chat &amp; File Sharing (Linh • Phú • Thiết) • Tự chứa 1 file HTML • Hoạt động trên mọi trình duyệt PC &amp; điện thoại.
+</footer>
+
+<script id="qdata" type="application/json">[
+  {"topic":"Phần 1: UDP Discovery & SharedState","q":"Trong create_udp_socket(), loại socket nào được sử dụng để phát và nhận gói điểm danh HELLO|?","options":["SOCK_DGRAM (UDP)","SOCK_STREAM (TCP)","SOCK_RAW (IP thô)","SOCK_SEQPACKET"],"answer":0,"explain":"UDP (SOCK_DGRAM) là giao thức phi kết nối, hỗ trợ gửi broadcast nhanh và nhẹ cho chức năng tự động phát hiện bạn online."},
+  {"topic":"Phần 1: UDP Discovery & SharedState","q":"Tùy chọn socket nào cho phép gửi gói tin UDP Broadcast tới địa chỉ 255.255.255.255 hoặc 127.255.255.255?","options":["socket.SO_REUSEADDR","socket.SO_KEEPALIVE","socket.SO_BROADCAST","socket.TCP_NODELAY"],"answer":2,"explain":"Nếu không bật SO_BROADCAST = 1, hệ điều hành sẽ từ chối lệnh sendto() tới địa chỉ broadcast (ném PermissionError/OSError)."},
+  {"topic":"Phần 1: UDP Discovery & SharedState","q":"Vì sao SO_REUSEADDR, SO_REUSEPORT (nếu có) và SO_BROADCAST phải gọi TRƯỚC s.bind((\"\", udp_port))?","options":["Vì sau bind() không thể gọi recvfrom()","Vì Python báo lỗi cú pháp nếu gọi sau bind()","Vì hệ điều hành áp dụng tùy chọn dùng chung cổng ngay lúc thực thi bind()","Để tăng tốc độ gửi broadcast gấp đôi"],"answer":2,"explain":"Đặt SO_REUSEADDR / SO_REUSEPORT trước bind() mới cho phép nhiều tiến trình cùng lắng nghe trên cổng UDP 9999 khi test trên 1 máy."},
+  {"topic":"Phần 1: UDP Discovery & SharedState","q":"Định dạng chuẩn của gói tin UDP điểm danh trong udp_broadcaster_thread là gì?","options":["HELLO|<name>|<tcp_port>|<status>","PING|<ip>|<name>","PEER|<name>|<status>","MSG|<len>|<name>"],"answer":0,"explain":"Gói điểm danh gồm 4 trường ngăn cách bằng dấu '|': HELLO|<name>|<tcp_port>|<status> (ví dụ HELLO|Phu|5001|online)."},
+  {"topic":"Phần 1: UDP Discovery & SharedState","q":"Vì sao udp_broadcaster_thread dùng state.stop_event.wait(3.0) thay vì time.sleep(3.0)?","options":["Vì time.sleep(3.0) làm chậm tốc độ UDP","Để tự động đổi trạng thái sang away","Để chờ 3 giây nhưng vẫn thức dậy và thoát ngay lập tức khi /quit bật stop_event.set()","Vì time.sleep không dùng được trong luồng nền"],"answer":2,"explain":"wait(3.0) trả về True ngay khi stop_event được set, giúp chương trình thoát sạch mà không phải chờ hết 3 giây."},
+  {"topic":"Phần 1: UDP Discovery & SharedState","q":"Luồng udp_timeout_thread quét kiểm tra timeout mỗi bao lâu và xóa peer im lặng quá bao nhiêu giây?","options":["Quét mỗi 1s, xóa sau 5s","Quét mỗi 2s, xóa sau 10s","Quét mỗi 3s, xóa sau 30s","Quét mỗi 5s, xóa sau 60s"],"answer":1,"explain":"udp_timeout_thread lặp với stop_event.wait(2.0) và xóa mọi peer có now - last_seen > 10.0 giây."},
+  {"topic":"Phần 1: UDP Discovery & SharedState","q":"Vì sao udp_discovery.py dùng time.monotonic() thay vì time.time() để tính last_seen và timeout?","options":["time.monotonic() luôn chạy nhanh hơn","time.monotonic() luôn tăng đều, không bị nhảy giờ khi đồng hồ hệ thống thay đổi","time.time() không chạy trên Windows","time.monotonic() trả về chuỗi dễ đọc"],"answer":1,"explain":"Nếu người dùng hoặc NTP chỉnh lại giờ máy, time.time() có thể bị lùi làm sai phép tính now - last_seen; time.monotonic() thì không."},
+  {"topic":"Phần 1: UDP Discovery & SharedState","q":"Điều kiện nào giúp udp_listener_thread bỏ qua gói UDP broadcast do chính máy mình phát ra?","options":["if addr[0] == \"127.0.0.1\":","if p_status == \"away\":","if p_name == state.my_name and p_port == state.my_tcp_port:","if len(parts) == 4:"],"answer":2,"explain":"Không thể chỉ lọc theo 127.0.0.1 vì khi test nhiều cửa sổ trên 1 máy thì các peer khác cũng có IP là 127.0.0.1."},
+  {"topic":"Phần 1: UDP Discovery & SharedState","q":"Vì sao trong udp_timeout_thread phải viết for name in list(state.online_peers.keys()):?","options":["Để sắp xếp tên theo thứ tự bảng chữ cái","Để tăng tốc độ duyệt dictionary","Để duyệt trên bản sao danh sách key, tránh RuntimeError khi xóa phần tử trong vòng lặp","Để chỉ lấy tên có dấu tiếng Việt"],"answer":2,"explain":"Vừa duyệt trực tiếp dict vừa gọi del state.online_peers[name] sẽ ném RuntimeError: dictionary changed size during iteration."},
+  {"topic":"Phần 1: UDP Discovery & SharedState","q":"Hàm cmd_list() lưu danh sách tên vào state.ordered_peer_names theo thứ tự nào?","options":["Ngẫu nhiên theo hash dictionary","Theo thứ tự alphabet nhờ sorted(state.online_peers.keys())","Theo thời điểm nhận HELLO mới nhất","Theo số cổng TCP giảm dần"],"answer":1,"explain":"Dùng sorted() giúp danh sách /list ổn định và số thứ tự khi gõ /chat <number> luôn khớp với danh sách vừa in."},
+  {"topic":"Phần 1: UDP Discovery & SharedState","q":"Lệnh /status <online|away> hoạt động như thế nào trong cmd_status()?","options":["Gửi ngay một gói TCP tới tất cả peer","Kiểm tra hợp lệ ('online' hoặc 'away') rồi cập nhật state.my_status dưới peers_lock","Tắt luồng udp_broadcaster_thread","Xóa danh sách online_peers"],"answer":1,"explain":"Gói HELLO| kế tiếp (tối đa sau 3 giây) sẽ mang trạng thái mới này phát broadcast cho mọi người trong mạng."},
+  {"topic":"Phần 1: UDP Discovery & SharedState","q":"Khi test nhiều cửa sổ lanchat.py offline trên cùng 1 máy tính, nên truyền tham số --bcast là gì?","options":["192.168.1.1","127.255.255.255","0.0.0.0","127.0.0.1:9999"],"answer":1,"explain":"Địa chỉ 127.255.255.255 là địa chỉ broadcast trên mạng loopback, giúp các tiến trình cùng máy vẫn nhận được gói HELLO khi không có Wi-Fi."},
+
+  {"topic":"Phần 1: Protocol & TCP Framing","q":"Hàm send_all(sock, data) trong protocol.py trả về giá trị gì?","options":["Số byte đã gửi được","Đối tượng socket mới","True nếu sendall() thành công, False nếu xảy ra OSError","Chuỗi UTF-8 của data"],"answer":2,"explain":"send_all() bọc try/except OSError quanh sock.sendall(data) giúp các module khác kiểm tra gửi lỗi gọn bằng if not send_all(...):."},
+  {"topic":"Phần 1: Protocol & TCP Framing","q":"Trong vòng lặp của recv_all(sock, length), mỗi lần đọc gọi sock.recv(...) với tham số bao nhiêu?","options":["Luôn gọi sock.recv(1)","Luôn gọi sock.recv(length)","sock.recv(length - len(buf)) để đọc đúng phần còn thiếu","sock.recv(8192)"],"answer":2,"explain":"Truyền length - len(buf) giúp gom đủ chính xác length byte mà không bao giờ đọc lố sang gói tin tiếp theo."},
+  {"topic":"Phần 1: Protocol & TCP Framing","q":"Hàm recv_until(sock, delim=b\"|\", max_len=256) gọi sock.recv(...) với kích thước bao nhiêu mỗi vòng lặp?","options":["sock.recv(1) (từng byte một)","sock.recv(max_len)","sock.recv(64)","sock.recv(1024)"],"answer":0,"explain":"Đọc từng byte đảm bảo dừng ngay sau ký tự phân cách '|', tránh nuốt nhầm byte đầu của trường dữ liệu kế tiếp."},
+  {"topic":"Phần 1: Protocol & TCP Framing","q":"Khi vòng lặp recv_until(sock, b\"|\", max_len) đọc đủ max_len byte mà vẫn chưa gặp dấu '|', nó trả về gì?","options":["Trả về chuỗi vừa đọc được","Ném ValueError","Trả về None (coi như gói tin lỗi / vượt giới hạn)","Tự động tăng gấp đôi max_len"],"answer":2,"explain":"Chặn max_len giúp bảo vệ chương trình trước dữ liệu rác hoặc gói tin cố tình không gửi dấu phân cách '|'."},
+  {"topic":"Phần 1: Protocol & TCP Framing","q":"Kết quả trả về của pack_chat_msg(\"Phú\") là gì?","options":["b\"MSG|3|Phú\"","b\"MSG|5|Ph\\xc3\\xba\"","b\"MSG|4|Ph\\xc3\\xba\"","\"MSG|3|Phú\""],"answer":2,"explain":"Ký tự 'ú' chiếm 2 byte trong UTF-8 (\\xc3\\xba), nên \"Phú\" có 4 byte UTF-8 → b\"MSG|4|Ph\\xc3\\xba\"."},
+  {"topic":"Phần 1: Protocol & TCP Framing","q":"Hàm pack_file_header(\"notes.pdf\", 2048) trả về giá trị nào?","options":["b\"FILE|notes.pdf|2048|\"","b\"FPEER|notes.pdf|2048|\"","\"FILE|2048|notes.pdf\"","b\"MSG|notes.pdf|2048|\""],"answer":0,"explain":"pack_file_header tạo đúng tiền tố byte b\"FILE|<filename>|<size>|\" để ngay sau đó nối tiếp dữ liệu nhị phân của file."},
+  {"topic":"Phần 1: Protocol & TCP Framing","q":"Trong connect_to_peer(), nếu s.connect((ip, port)) ném OSError (peer offline/sai cổng), hàm xử lý ra sao?","options":["Trả về socket chưa kết nối","Tự động thử lại vô hạn","Gọi s.close() để giải phóng socket tạm rồi trả về None","Thoát chương trình bằng sys.exit(1)"],"answer":2,"explain":"Đóng socket tạm trong khối except OSError tránh rò rỉ file descriptor khi kết nối thất bại."},
+  {"topic":"Phần 1: Protocol & TCP Framing","q":"Lớp PeerInfo trong shared_state.py lưu những thuộc tính nào?","options":["Chỉ name và ip","name, ip, tcp_port, status, last_seen","name, socket, chat_history","name, password, unread_count"],"answer":1,"explain":"PeerInfo là @dataclass lưu toàn bộ thông tin phát hiện được qua UDP Discovery để TV2/TV3 dùng lại."},
+
+  {"topic":"Khởi tạo listen socket","q":"Trong create_tcp_listen_socket, tham số (socket.AF_INET, socket.SOCK_STREAM) có nghĩa là gì?","options":["IPv4 kết hợp giao thức TCP","IPv6 kết hợp giao thức UDP","IPv4 kết hợp giao thức UDP","IPv6 kết hợp giao thức TCP"],"answer":0,"explain":"AF_INET chỉ định địa chỉ IPv4, còn SOCK_STREAM chỉ định socket luồng byte tin cậy theo giao thức TCP."},
+  {"topic":"Khởi tạo listen socket","q":"Mục đích của dòng listen_sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1) là gì?","options":["Bật chế độ gửi broadcast cho UDP","Tăng tốc độ truyền dữ liệu TCP","Cho phép bind lại cổng ngay khi app vừa tắt (cổng còn trạng thái TIME_WAIT)","Mã hóa dữ liệu trên socket"],"answer":2,"explain":"Sau khi tắt chương trình, cổng TCP có thể còn giữ trạng thái TIME_WAIT. SO_REUSEADDR cho phép mở lại app dùng ngay cổng đó mà không bị lỗi Address already in use."},
+  {"topic":"Khởi tạo listen socket","q":"Trong listen_sock.bind((\"\", port)), chuỗi rỗng \"\" có ý nghĩa gì?","options":["Chỉ chấp nhận kết nối từ 127.0.0.1","Lắng nghe trên mọi network interface (tương đương 0.0.0.0)","Chọn ngẫu nhiên một địa chỉ IP","Báo lỗi vì thiếu IP"],"answer":1,"explain":"Chuỗi rỗng tương đương 0.0.0.0, cho phép nhận kết nối TCP từ cả localhost (127.0.0.1) lẫn mạng Wi-Fi/LAN."},
+  {"topic":"Khởi tạo listen socket","q":"Số 16 trong listen_sock.listen(16) có nghĩa là gì?","options":["Tối đa 16 người được chat cùng lúc","Số lượng luồng tối đa là 16","Backlog: số kết nối chờ accept() tối đa trong hàng đợi","Thời gian timeout là 16 giây"],"answer":2,"explain":"16 là kích thước hàng đợi các kết nối đang xếp hàng chờ hàm accept() lấy ra xử lý, không giới hạn tổng số người chat đã được accept."},
+  {"topic":"Khởi tạo listen socket","q":"Khoảng số hiệu cổng TCP hợp lệ là gì?","options":["0–99999","1–1023","0–65535 (16 bit), nhập 134123 sẽ gây OverflowError","Không giới hạn"],"answer":2,"explain":"Số hiệu cổng dài 16 bit (0–65535). Khi test nên chọn cổng >1023 để tránh trùng cổng hệ thống; nhập 134123 sẽ văng OverflowError."},
+  {"topic":"Khởi tạo listen socket","q":"Vì sao lanchat.py gọi create_tcp_listen_socket() trước khi tạo các luồng nền?","options":["Để tăng tốc độ chạy chương trình","Vì luồng phụ trong Python không tạo socket được","Để nếu cổng bị chiếm thì bắt OSError, báo lỗi và thoát ngay","Vì đây là cú pháp bắt buộc của Python"],"answer":2,"explain":"Kiểm tra bind cổng ngay ở luồng main giúp phát hiện sớm lỗi cổng đang bận (OSError) và dừng sạch trước khi bật các luồng nền."},
+
+  {"topic":"Luồng Acceptor","q":"Hàm listen_sock.accept() trả về giá trị gì?","options":["Chính đối tượng listen_sock","Chỉ địa chỉ IP của peer","Dữ liệu tin nhắn đầu tiên nhận được","Tuple (socket mới riêng cho peer, (ip, port) của peer); listen_sock vẫn tiếp tục nghe"],"answer":3,"explain":"Mỗi lần accept(), hệ điều hành tạo ra client_sock hoàn toàn mới để trao đổi riêng với peer đó, còn listen_sock tiếp tục lắng nghe người khác."},
+  {"topic":"Luồng Acceptor","q":"Vì sao accept() phải được đặt trong luồng riêng (tcp_acceptor_thread) thay vì luồng main?","options":["Vì accept() chạy nhanh hơn ở luồng phụ","Vì Python bắt buộc accept() ở luồng phụ","Vì accept() là hàm blocking, đặt ở main sẽ treo không gõ phím được","Để tiết kiệm RAM"],"answer":2,"explain":"accept() tạm dừng luồng cho tới khi có kết nối mới. Tách sang luồng riêng giúp luồng main rảnh tay đọc bàn phím."},
+  {"topic":"Luồng Acceptor","q":"Vì sao sau mỗi lần accept(), tcp_acceptor_thread lại tạo một tcp_receiver_thread mới?","options":["Để tiết kiệm socket","Để nhiều peer gửi tin cùng lúc không chặn nhau và acceptor quay lại accept() ngay","Để chỉ dùng cho gửi file","Để mã hóa dữ liệu"],"answer":1,"explain":"Mỗi kết nối có 1 luồng receiver riêng xử lý recv() độc lập, nhờ đó không làm nghẽn acceptor hay các peer khác."},
+  {"topic":"Luồng Acceptor","q":"Trong args=(state, client_sock, \"\"), vì sao tham số peer_name ban đầu là chuỗi rỗng \"\"?","options":["Tên peer mặc định là rỗng vĩnh viễn","Để giữ ẩn danh cho người gửi","Chưa biết tên người gọi, phải chờ đọc gói PEER| hoặc FPEER|","Do gõ nhầm trong code"],"answer":2,"explain":"accept() chỉ trả socket và (IP, port). Receiver sẽ đọc header PEER|<tên>| hoặc FPEER|<tên>| để biết chính xác tên peer."},
+  {"topic":"Luồng Acceptor","q":"Khi người dùng gõ /quit, luồng tcp_acceptor_thread thoát vòng lặp như thế nào?","options":["Bị kill theo tên tiến trình","listen_sock bị close → accept() ném OSError → thấy stop_event.is_set() → break","Chờ đủ 16 kết nối rồi tự tắt","Không bao giờ thoát được"],"answer":1,"explain":"lanchat.py bật stop_event.set() rồi đóng tcp_listen, làm accept() đang chặn ném OSError; khối except thấy stop_event đã bật sẽ break."},
+  {"topic":"Luồng Acceptor","q":"Trong except OSError của tcp_acceptor_thread, nhánh continue khi stop_event chưa set dùng để làm gì?","options":["Thoát ngay chương trình","Đóng tất cả kết nối đang mở","Gửi gói BYE| cho mọi peer","Bỏ qua lỗi tạm thời và tiếp tục chờ kết nối thay vì làm sập luồng acceptor"],"answer":3,"explain":"Nếu gặp lỗi OS thoáng qua khi app chưa muốn thoát, continue giúp luồng acceptor tiếp tục lắng nghe bình thường."},
+  {"topic":"Luồng Acceptor","q":"Tham số daemon=True khi khởi tạo Thread có tác dụng gì?","options":["Cho luồng chạy với độ ưu tiên cao nhất","Cho luồng chạy trên máy khác","Luồng nền tự động kết thúc khi luồng main thoát, tránh treo tiến trình","Tự động bảo vệ biến dùng chung khỏi race condition"],"answer":2,"explain":"Tiến trình Python sẽ thoát ngay khi chỉ còn các daemon thread đang chạy, nhờ đó app không bị kẹt sau khi đóng main."},
+  {"topic":"Luồng Acceptor","q":"Mỗi tiến trình lanchat.py đang chạy có bao nhiêu luồng tcp_acceptor_thread?","options":["1 luồng cho mỗi peer","1 luồng duy nhất","16 luồng","0 luồng"],"answer":1,"explain":"Mỗi máy chỉ có 1 listening socket trên cổng TCP riêng nên chỉ cần 1 luồng tcp_acceptor_thread."},
+  {"topic":"Luồng Acceptor","q":"Trong while not state.stop_event.is_set(), đối tượng state.stop_event thuộc kiểu nào?","options":["Một threading.Lock","Một socket TCP","Một biến đếm số nguyên","Một threading.Event dùng báo hiệu mọi luồng dừng khi /quit"],"answer":3,"explain":"threading.Event là cờ đồng bộ an toàn giữa các luồng; lanchat.py gọi stop_event.set() để báo các vòng lặp nền dừng lại."},
+
+  {"topic":"Luồng Receiver","q":"Lệnh cmd = recv_until(sock, b\"|\", 32) ở đầu vòng lặp tcp_receiver_thread đọc cái gì?","options":["Toàn bộ nội dung tin nhắn","Tên lệnh (PEER/FPEER/MSG/FILE/BYE) tới dấu |, tối đa 32 byte","Đúng 32 tin nhắn liên tiếp","Tên file được gửi tới"],"answer":1,"explain":"Mọi khung giao thức đều bắt đầu bằng tên lệnh kết thúc bởi dấu '|'; max_len=32 chặn trường hợp header lỗi dài vô hạn."},
+  {"topic":"Luồng Receiver","q":"Hàm recv_until(sock, b\"|\", ...) trả về None trong trường hợp nào?","options":["Khi gặp dấu phân cách '|'","Khi tin nhắn rỗng","Khi đầu kia đóng kết nối (b''), lỗi socket OSError, hoặc vượt quá max_len","Không bao giờ trả về None"],"answer":2,"explain":"Trả None là tín hiệu để vòng lặp receiver break và nhảy xuống finally dọn dẹp kết nối."},
+  {"topic":"Luồng Receiver","q":"Khi cmd == \"PEER\", luồng tcp_receiver_thread làm gì?","options":["Gửi lại 1 file cho peer","Đóng socket ngay lập tức","Đọc tên peer (tối đa 64 byte) rồi lưu state.active_conns[peer_name] = sock trong chat_lock","Tăng unread_counts của peer đó"],"answer":2,"explain":"PEER|<tên>| định danh kết nối chat, giúp bên nhận ghi nhận đúng tên peer (kể cả khi test cùng IP 127.0.0.1)."},
+  {"topic":"Luồng Receiver","q":"Vì sao khi nhận cmd == \"FPEER\", code KHÔNG lưu socket vào state.active_conns?","options":["Vì file gửi đi thường nhỏ","Vì kết nối file đóng sau khi truyền xong; nếu ghi đè sẽ làm mất socket chat đang mở","Vì FPEER chạy trên giao thức UDP","Vì FPEER không cần biết tên peer"],"answer":1,"explain":"Kết nối truyền file dùng 1 lần rồi đóng. Giữ nó tách khỏi active_conns đảm bảo cuộc trò chuyện không bị đứt sau khi gửi file."},
+  {"topic":"Luồng Receiver","q":"Trong nhánh MSG, nếu int(len_str) ném ValueError thì tcp_receiver_thread xử lý thế nào?","options":["Bỏ qua và in chuỗi gốc","Gán msg_len = 0","break thoát vòng lặp (gói sai định dạng) rồi xuống finally đóng kết nối","Làm crash toàn bộ ứng dụng"],"answer":2,"explain":"Độ dài không phải số nguyên nghĩa là gói tin sai giao thức, cần break để đóng kết nối an toàn."},
+  {"topic":"Luồng Receiver","q":"Vì sao nhánh MSG kiểm tra if msg_len < 0 or msg_len > 1048576: break?","options":["Vì TCP không gửi được quá 1 MB","Vì UTF-8 giới hạn 1 MB","Giới hạn an toàn 1 MiB, chống gói lỗi/độc khai báo độ dài âm hoặc quá lớn chiếm bộ nhớ","Để tự động nén tin nhắn"],"answer":2,"explain":"1048576 byte = 1 MiB. Kiểm tra biên giúp tránh cấp phát bộ nhớ quá mức hoặc treo vòng lặp recv_all."},
+  {"topic":"Luồng Receiver","q":"Vì sao phải dùng recv_all(sock, msg_len) thay vì gọi sock.recv(msg_len) một lần?","options":["Vì sock.recv() chỉ đọc được đúng 1 byte","Vì recv_all() luôn nhanh hơn","Vì recv(n) có thể trả ít hơn n byte (TCP là byte stream), phải lặp cho đủ","Vì sock.recv() không đọc được UTF-8"],"answer":2,"explain":"Khi tin dài hoặc mạng chia mảnh, 1 lần recv(n) chỉ nhận được một phần dữ liệu. recv_all lặp đọc đến khi đủ đúng msg_len byte."},
+  {"topic":"Luồng Receiver","q":"Tham số errors=\"replace\" trong body_bytes.decode(\"utf-8\", errors=\"replace\") có tác dụng gì?","options":["Xóa toàn bộ dấu tiếng Việt","Mã hóa lại chuỗi sang UTF-8","Chuyển byte lỗi thành ký tự thay thế (\uFFFD) thay vì ném UnicodeDecodeError","Đổi toàn bộ sang ASCII"],"answer":2,"explain":"Nhờ errors=\"replace\", luồng receiver không bị văng lỗi nếu chẳng may gặp chuỗi byte không hợp lệ UTF-8."},
+  {"topic":"Luồng Receiver","q":"Trong gói MSG|<len>|<text>, giá trị <len> được tính theo đơn vị nào?","options":["Số ký tự trong chuỗi text","Số byte sau khi mã hóa UTF-8 (ví dụ \"Phú\" = 4 byte)","Số từ tách theo dấu cách","Số dòng văn bản"],"answer":1,"explain":"Tiếng Việt có dấu chiếm nhiều byte (chữ 'ú' = 2 byte). Đếm theo byte giúp recv_all() đọc chính xác không bị thiếu dữ liệu."},
+  {"topic":"Luồng Receiver","q":"Trong nhánh cmd == \"FILE\", tcp_receiver_thread làm gì tiếp theo?","options":["Lưu nội dung file vào chat_histories","Gửi lại b\"BYE|\" ngay","Đặt is_file_conn = True, gọi handle_incoming_file(...) (TV3) rồi break vì kết nối file dùng 1 lần","Tăng unread_counts thêm 1"],"answer":2,"explain":"Phần nhận/lưu file được ủy quyền cho hàm handle_incoming_file của Thiết; xong 1 file thì break xuống finally đóng socket."},
+  {"topic":"Luồng Receiver","q":"Khi nhận được cmd == \"BYE\", luồng tcp_receiver_thread làm gì?","options":["Gửi ngược lại b\"BYE|\" rồi đọc tiếp","Bỏ qua lệnh này","Tạo một kết nối TCP mới","break thoát vòng lặp, nhảy xuống finally đóng socket và dọn trạng thái"],"answer":3,"explain":"BYE| báo hiệu đầu kia rời phiên chat lịch sự, nên receiver thoát vòng lặp để finally giải phóng socket và cập nhật active_conns."},
+  {"topic":"Luồng Receiver","q":"Nếu receiver nhận một tên lệnh lạ không có trong danh sách, ví dụ \"ABC|\", chuyện gì xảy ra?","options":["Chương trình bị crash","Đóng kết nối ngay lập tức","Không có nhánh else nên bị bỏ qua và vòng lặp tiếp tục đọc lệnh kế tiếp","Tự gửi thông báo lỗi về đầu kia"],"answer":2,"explain":"Chuỗi if/elif trong tcp_receiver_thread chỉ xử lý PEER, FPEER, MSG, FILE, BYE và không có nhánh else."},
+  {"topic":"Luồng Receiver","q":"Khối finally trong tcp_receiver_thread đảm bảo điều gì?","options":["Chỉ chạy khi xảy ra ngoại lệ","Chỉ chạy khi người dùng gõ /quit","Luôn gọi sock.close() (1 nơi duy nhất đóng socket) dù thoát bình thường hay do lỗi","Tự động gửi tin nhắn cuối cùng"],"answer":2,"explain":"Mọi đường thoát (break, BYE, FILE, recv trả None) đều đi qua finally để đóng socket sạch sẽ, tránh rò rỉ file descriptor."},
+  {"topic":"Luồng Receiver","q":"Điều kiện if state.active_conns.get(peer_name) is sock trong khối finally nhằm tránh lỗi gì?","options":["So sánh tên peer không phân biệt hoa thường","Kiểm tra dict có rỗng không","Tránh việc socket cũ đóng trễ lại xóa nhầm socket mới hơn của cùng peer","Tăng tốc độ tra cứu dictionary"],"answer":2,"explain":"Nếu peer đã kết nối lại bằng socket mới, active_conns[peer_name] đã trỏ sang socket mới; dùng 'is sock' mới xóa đúng socket đang đóng."},
+  {"topic":"Luồng Receiver","q":"Vì sao khối dọn dẹp ở finally bọc trong if not is_file_conn and peer_name:?","options":["Để chỉ xử lý dọn dẹp cho kết nối file","Điều kiện này luôn đúng","Để kết nối file hoặc kết nối chưa kịp định danh không đụng vào active_conns/current_partner của chat","Để kiểm tra mật khẩu người dùng"],"answer":2,"explain":"Kết nối truyền file không thuộc trạng thái chat; kết nối chưa gửi PEER| cũng chưa có khóa tên trong active_conns."},
+  {"topic":"Luồng Receiver","q":"Khi nào tcp_receiver_thread in dòng \"[*] <peer_name> da ngat ket noi. Quay ve menu chinh.\"?","options":["Luôn luôn in mỗi khi đóng socket","Chỉ khi người dùng gõ /quit","Chỉ khi truyền file hoàn tất","Khi peer đó đang là current_partner và stop_event chưa được bật"],"answer":3,"explain":"Kiểm tra was_current and not state.stop_event.is_set() giúp không báo rác khi peer khác ngắt hoặc khi chính mình đang thoát app."},
+  {"topic":"Luồng Receiver","q":"Nếu bạn đang mở kết nối chat với 2 người (Linh và Thiết) thì có bao nhiêu luồng tcp_receiver_thread đang chạy cho 2 kết nối đó?","options":["1 luồng","2 luồng","3 luồng","0 luồng"],"answer":1,"explain":"Mô hình của đồ án là 1 luồng receiver cho mỗi kết nối TCP."},
+
+  {"topic":"handle_incoming_msg","q":"Lệnh state.chat_histories.setdefault(peer_name, []).append(line) có tác dụng gì?","options":["Xóa lịch sử cũ của peer_name","Sắp xếp lịch sử theo bảng chữ cái","Lấy list lịch sử (tự tạo [] nếu chưa có) rồi thêm dòng tin nhắn, tránh KeyError","Gửi dòng tin nhắn sang peer_name"],"answer":2,"explain":"setdefault đảm bảo key peer_name luôn có giá trị là một list trước khi append, không cần kiểm tra if peer_name not in ..."},
+  {"topic":"handle_incoming_msg","q":"Khi tin nhắn đến từ người KHÔNG phải state.current_partner, handle_incoming_msg làm gì?","options":["In thẳng nội dung tin nhắn ra màn hình","Bỏ qua tin nhắn đó","Tự động đổi current_partner sang người đó","Lưu lịch sử, tăng unread_counts và hiện \"[*] New message from <peer> (<N> unread)\""],"answer":3,"explain":"Nhờ vậy tin của người thứ 3 không bị mất và không làm rối cuộc trò chuyện đang mở."},
+  {"topic":"handle_incoming_msg","q":"Vì sao show_message(state, ...) được gọi bên ngoài khối with state.chat_lock:?","options":["Vì show_message không chạy được bên trong khối with","Để hàm in nhanh hơn gấp đôi","Để giữ chat_lock ngắn nhất, không chờ screen_lock trong lúc giữ chat_lock (tránh nghẽn/deadlock)","Chỉ là thói quen ngẫu nhiên"],"answer":2,"explain":"show_message cần xin screen_lock bên trong. Tránh giữ 2 lock lồng nhau giúp giảm nguy cơ deadlock và giữ luồng mượt."},
+  {"topic":"handle_incoming_msg","q":"Nếu bỏ with state.chat_lock: ở handle_incoming_msg và các hàm chat, lỗi nào có thể xảy ra?","options":["Lỗi cú pháp Python","Mất kết nối TCP ngay lập tức","Race condition, mất dữ liệu hoặc RuntimeError: dictionary changed size during iteration","Không có lỗi gì xảy ra"],"answer":2,"explain":"Nhiều luồng receiver và main cùng đọc/ghi dict dùng chung mà không khóa sẽ làm sai lệch dữ liệu hoặc văng RuntimeError."},
+  {"topic":"handle_incoming_msg","q":"Hàm handle_incoming_msg được thực thi trên luồng nào?","options":["Luồng main","Luồng tcp_acceptor_thread","Luồng tcp_receiver_thread của kết nối tương ứng","Luồng udp_listener_thread"],"answer":2,"explain":"handle_incoming_msg được gọi trực tiếp từ nhánh cmd == \"MSG\" bên trong tcp_receiver_thread."},
+
+  {"topic":"cmd_chat (luồng main)","q":"Khi người dùng gõ /chat 2, cmd_chat tìm tên peer bằng cách nào?","options":["Lấy state.ordered_peer_names[2]","Kết nối vào cổng TCP số 2","Tính idx = int(\"2\") - 1 = 1 và lấy state.ordered_peer_names[1]; ngoài phạm vi thì báo không tìm thấy","Lấy người thứ 2 trong state.active_conns"],"answer":2,"explain":"Số thứ tự hiển thị ở /list bắt đầu từ 1, còn index list Python bắt đầu từ 0 nên phải trừ 1."},
+  {"topic":"cmd_chat (luồng main)","q":"Khi tra cứu state.online_peers và state.ordered_peer_names trong cmd_chat, phải dùng lock nào?","options":["state.chat_lock","state.peers_lock (vì dữ liệu này do luồng UDP của Linh cập nhật)","state.screen_lock","Không cần lock"],"answer":1,"explain":"Mỗi nhóm dữ liệu dùng chung có lock riêng trong SharedState; thông tin peer online được bảo vệ bởi peers_lock."},
+  {"topic":"cmd_chat (luồng main)","q":"Nếu trong state.active_conns đã có sẵn socket của info.name (ví dụ do peer kia connect tới trước), cmd_chat làm gì?","options":["Luôn tạo thêm kết nối TCP mới","Báo lỗi đã kết nối","Dùng lại socket đang có, không gọi connect_to_peer() mới","Đóng socket cũ rồi mới kết nối lại"],"answer":2,"explain":"Kiểm tra existing = state.active_conns.get(info.name) giúp tránh tạo 2 kết nối TCP trùng giữa cùng một cặp peer."},
+  {"topic":"cmd_chat (luồng main)","q":"Vì sao connect_to_peer() đặt s.settimeout(5.0) rồi sau khi connect() xong lại gọi s.settimeout(None)?","options":["Để gửi tin nhanh hơn","Để bật mã hóa đường truyền","Không bị treo lâu nếu peer offline; sau đó trả về blocking bình thường cho receiver thread","Vì UDP yêu cầu như vậy"],"answer":2,"explain":"Nếu giữ timeout 5s cho receiver, mỗi khi 5 giây không ai nhắn thì recv() sẽ báo lỗi timeout."},
+  {"topic":"cmd_chat (luồng main)","q":"Vì sao ngay sau khi connect_to_peer() thành công, cmd_chat gửi ngay \"PEER|<my_name>|\"?","options":["Để xác thực mật khẩu","Để mở cổng UDP","Để bên accept() biết tên người gọi (nhất là khi test nhiều cửa sổ trên 1 máy đều IP 127.0.0.1)","Để bắt đầu truyền file"],"answer":2,"explain":"Bên gọi accept() chỉ có socket và IP/port, cần header PEER|<tên>| để ánh xạ đúng vào active_conns[peer_name]."},
+  {"topic":"cmd_chat (luồng main)","q":"Lời gọi s.connect((ip, port)) kích hoạt quá trình nào ở tầng TCP?","options":["Gửi UDP broadcast","Gửi gói HELLO|","Bắt tay 3 bước: SYN → SYN-ACK → ACK","Đóng kết nối FIN → ACK"],"answer":2,"explain":"connect() bắt đầu bắt tay 3 bước để thiết lập phiên kết nối TCP tin cậy giữa 2 máy."},
+  {"topic":"cmd_chat (luồng main)","q":"Vì sao sau khi chủ động connect() thành công trong cmd_chat vẫn phải tạo tcp_receiver_thread?","options":["Để gửi tin đi","Để lắng nghe kết nối accept mới","Để nhận tin nhắn trả lời trên cùng socket đó (giao tiếp full-duplex)","Thực ra không cần thiết"],"answer":2,"explain":"Dù mình là người chủ động gọi đi hay nhận cuộc gọi đến, cả 2 chiều đều phải có receiver thread để đọc tin trả về."},
+  {"topic":"cmd_chat (luồng main)","q":"Trong cmd_chat, dòng history = list(state.chat_histories.get(info.name, [])) dùng để làm gì?","options":["Đổi kiểu dữ liệu cho đẹp","Xóa lịch sử chat cũ","Sắp xếp tin nhắn theo thời gian","Tạo bản sao danh sách lịch sử để in an toàn bên ngoài chat_lock"],"answer":3,"explain":"In ngoài lock với bản sao riêng giúp tránh xung đột nếu luồng receiver vừa append tin mới vào list gốc."},
+  {"topic":"cmd_chat (luồng main)","q":"Khi người dùng /chat tới một peer vừa tắt đột ngột (chưa kịp hết timeout 10s của UDP), điều gì xảy ra?","options":["Chương trình bị crash","Treo vĩnh viễn","connect_to_peer() trả None → báo lỗi kết nối thất bại mà không crash","Tự tạo peer mới"],"answer":2,"explain":"connect_to_peer bắt OSError, đóng socket tạm và trả None để cmd_chat hiện thông báo lỗi thân thiện."},
+  {"topic":"cmd_chat (luồng main)","q":"Sau khi cmd_chat mở cuộc trò chuyện thành công, giá trị state.unread_counts[info.name] trở thành?","options":["Giữ nguyên như cũ","Tăng thêm 1","Được reset về 0","Bị xóa khỏi online_peers"],"answer":2,"explain":"Khi người dùng đã chuyển sang chat với peer đó và xem lại lịch sử, số tin chưa đọc được đặt lại về 0."},
+
+  {"topic":"cmd_send_text (luồng main)","q":"Hàm pack_chat_msg(\"Hi\") trong protocol.py trả về giá trị nào?","options":["\"MSG|Hi\"","b\"MSG|Hi|2\"","b\"Hi\"","b\"MSG|2|Hi\""],"answer":3,"explain":"Định dạng gói chat là MSG|<số byte UTF-8>|<bytes nội dung>. Chuỗi \"Hi\" dài 2 byte nên kết quả là b\"MSG|2|Hi\"."},
+  {"topic":"cmd_send_text (luồng main)","q":"Vì sao cmd_send_text lấy partner và sock trong chat_lock nhưng lại gọi send_all(sock, pkt) ngoài lock?","options":["Vì send_all cần một lock khác","Để gửi tin nhắn 2 lần","Không giữ lock khi thực hiện I/O mạng có thể chậm, tránh chặn các luồng receiver","Không có lý do cụ thể"],"answer":2,"explain":"Chỉ khóa lúc đọc/ghi cấu trúc dữ liệu trong bộ nhớ; các thao tác mạng blocking nên thực hiện ngoài lock."},
+  {"topic":"cmd_send_text (luồng main)","q":"Trong cmd_send_text, nếu send_all(sock, pkt) trả về False thì hàm xử lý thế nào?","options":["Lặp gửi lại vô hạn","Làm crash ứng dụng","Im lặng bỏ qua","shutdown(SHUT_RDWR) socket, xóa khỏi active_conns (có kiểm tra is sock), reset current_partner và báo lỗi"],"answer":3,"explain":"Gửi thất bại nghĩa là kết nối có thể đã đứt; cần đánh thức receiver tự close() và dọn sạch trạng thái chat hiện tại."},
+  {"topic":"cmd_send_text (luồng main)","q":"Điểm khác nhau giữa sock.sendall(data) và sock.send(data) là gì?","options":["send() nhanh hơn và luôn gửi hết","sendall() chỉ dùng cho UDP","sendall() lặp gửi cho đến khi hết toàn bộ data; send() có thể chỉ gửi một phần","Hoàn toàn giống nhau"],"answer":2,"explain":"send() trả về số byte thực tế đã gửi (có thể ít hơn len(data)), còn sendall() tự lặp để đảm bảo gửi đủ hoặc báo lỗi."},
+  {"topic":"cmd_send_text (luồng main)","q":"Nếu người dùng chưa chọn bạn chat (current_partner rỗng) mà gõ tin nhắn thường thì sao?","options":["Gửi broadcast qua UDP","Gửi cho tất cả peer online","Chương trình crash","Hiện thông báo nhắc dùng /list rồi /chat <name>"],"answer":3,"explain":"Dòng if not partner or sock is None sẽ báo lỗi cú pháp và return mà không đụng tới socket."},
+
+  {"topic":"cmd_leave & close_all_conns","q":"Vì sao cmd_leave gửi b\"BYE|\" rồi gọi sock.shutdown(SHUT_RDWR) mà KHÔNG gọi sock.close()?","options":["Hàm close() bị cấm trong Python","shutdown() nhanh hơn close()","Để giữ kết nối sống mãi","Vì chỉ receiver được gọi close() (quy tắc 1 nơi đóng); shutdown đánh thức recv() đang block"],"answer":3,"explain":"shutdown đánh thức receiver thoát khỏi recv() đang chặn và tự gọi sock.close() trong finally, tránh 2 luồng đóng trùng."},
+  {"topic":"cmd_leave & close_all_conns","q":"Khi bên kia nhận được b\"BYE|\" từ /leave, chuyện gì xảy ra ở máy bên kia?","options":["Tự động gửi lại tin cuối","Luồng receiver bị treo","Tạo kết nối mới ngay","Receiver break → finally close socket, xóa active_conns, và in \"X da ngat ket noi\" nếu X đang là current_partner"],"answer":3,"explain":"Nhờ BYE|, máy bên kia biết dừng sạch và quay về menu chính mà không đợi lỗi mạng."},
+  {"topic":"cmd_leave & close_all_conns","q":"Dòng sock = state.active_conns.pop(partner, None) trong cmd_leave có tác dụng gì?","options":["Chỉ đọc giá trị của partner","Xóa toàn bộ dictionary","Lấy socket của partner và xóa khỏi dict trong 1 bước, không lỗi nếu không tồn tại","Thêm partner vào dictionary"],"answer":2,"explain":"Truyền giá trị mặc định None cho pop() giúp tránh KeyError nếu partner đã bị xóa trước đó bởi luồng receiver."},
+  {"topic":"cmd_leave & close_all_conns","q":"Hàm close_all_conns(state) được gọi trong tình huống nào?","options":["Sau mỗi tin nhắn gửi đi","Mỗi khi người dùng gõ /list","Mỗi khi người dùng gõ /leave","Khi thoát chương trình (/quit hoặc Ctrl+C) ở khối finally của lanchat.py"],"answer":3,"explain":"close_all_conns gửi BYE| và shutdown(SHUT_RDWR) tới tất cả socket đang mở trong active_conns khi app kết thúc."},
+  {"topic":"cmd_leave & close_all_conns","q":"Hằng số socket.SHUT_RDWR trong sock.shutdown(socket.SHUT_RDWR) có ý nghĩa gì?","options":["Chỉ đóng chiều đọc","Chỉ đóng chiều ghi","Đóng cả chiều đọc và chiều ghi của kết nối","Giải phóng file descriptor ngay lập tức"],"answer":2,"explain":"SHUT_RD=0 đóng chiều đọc, SHUT_WR=1 đóng chiều ghi, SHUT_RDWR=2 đóng cả 2 chiều; việc giải phóng file descriptor do close() làm."},
+
+  {"topic":"Phần 3: File Transfer, Console UI & lanchat","q":"Hàm _clean_filename() trong file_transfer.py được viết để chống lỗ hổng bảo mật nào?","options":["SQL Injection","Path Traversal (ví dụ ../../evil.exe)","XSS","Buffer Overflow"],"answer":1,"explain":"Chuẩn hóa '\\' thành '/' rồi gọi os.path.basename() đảm bảo file luôn được lưu bên trong thư mục downloads/."},
+  {"topic":"Phần 3: File Transfer, Console UI & lanchat","q":"Trong file_transfer.py, file được mở ở chế độ nào khi gửi và nhận?","options":["\"r\" và \"w\" (văn bản)","\"rb\" và \"wb\" (nhị phân)","\"a\" và \"r+\"","\"rt\" và \"wt\""],"answer":1,"explain":"Chế độ nhị phân giữ nguyên từng byte cho mọi định dạng (PDF, ảnh, zip, exe), không bị lỗi mã hóa hay đổi ký tự xuống dòng."},
+  {"topic":"Phần 3: File Transfer, Console UI & lanchat","q":"file_sender_thread và handle_incoming_file đọc/ghi file theo từng mảnh (chunk) kích thước bao nhiêu byte?","options":["512 byte","1024 byte (1 KB)","8192 byte (8 KB)","1048576 byte (1 MB)"],"answer":2,"explain":"Chunk 8192 byte giúp truyền file lớn không tốn RAM và cập nhật tiến độ đều đặn."},
+  {"topic":"Phần 3: File Transfer, Console UI & lanchat","q":"file_sender_thread in thông báo tiến độ gửi file ở các mốc phần trăm nào trước khi xong 100%?","options":["Mỗi 5%","Mỗi 10%","Mỗi 20% (20%, 40%, 60%, 80%)","Chỉ in 50%"],"answer":2,"explain":"Biến next_milestone khởi tạo bằng 20 và tăng thêm 20 sau mỗi lần in cho tới khi đạt 100% Done."},
+  {"topic":"Phần 3: File Transfer, Console UI & lanchat","q":"Header đầu tiên mà file_sender_thread gửi đi trên kết nối TCP truyền file có dạng gì?","options":["PEER|<my_name>|FILE|<name>|<size>|","FPEER|<my_name>|FILE|<name>|<size>|","MSG|<size>|<name>|","HELLO|<my_name>|<size>|"],"answer":1,"explain":"Thẻ FPEER| báo cho receiver bên kia biết đây là kết nối file riêng (không ghi đè active_conns), nối liền ngay bởi FILE|..."},
+  {"topic":"Phần 3: File Transfer, Console UI & lanchat","q":"Tại sao khi gửi file người dùng vẫn có thể nhắn tin chat bình thường?","options":["Vì file được gửi qua UDP","Vì truyền file chạy trên luồng file_sender_thread riêng VÀ mở kết nối TCP riêng (FPEER|)","Vì chương trình nén file thành 1 gói nhỏ","Vì show_message tạm dừng file"],"answer":1,"explain":"Không chặn luồng main/receiver của chat và không dùng chung socket chat trong active_conns."},
+  {"topic":"Phần 3: File Transfer, Console UI & lanchat","q":"Lệnh nào trong handle_incoming_file() tạo thư mục downloads/ an toàn (không lỗi nếu đã tồn tại)?","options":["os.mkdir(\"downloads\")","os.makedirs(\"downloads\", exist_ok=True)","os.path.join(\"downloads\")","open(\"downloads\", \"wb\")"],"answer":1,"explain":"Tham số exist_ok=True giúp hàm không ném FileExistsError khi thư mục downloads/ đã có sẵn."},
+  {"topic":"Phần 3: File Transfer, Console UI & lanchat","q":"Khi nhận file, vì sao dùng to_read = min(8192, file_size - received)?","options":["Để đọc luôn tối đa 16 KB","Để mảnh cuối chỉ đọc đúng số byte còn thiếu của file, không đọc thừa","Để tăng tốc độ ghi đĩa","Để bỏ qua byte cuối cùng"],"answer":1,"explain":"Nếu file_size không chia hết cho 8192, mảnh cuối sẽ nhỏ hơn 8192 byte; min() giúp đọc chính xác đến byte cuối."},
+  {"topic":"Phần 3: File Transfer, Console UI & lanchat","q":"Trên Windows, vì sao os.remove(save_path) khi tải file dở phải đặt BÊN NGOÀI khối with open(...)?","options":["Vì bên trong with không import được os","Vì trên Windows file đang mở sẽ bị khóa (PermissionError), phải để with tự đóng file trước rồi mới xóa","Để xóa nhanh hơn","Để giữ lại file lỗi"],"answer":1,"explain":"Thoát khối with open đảm bảo handle file đã giải phóng trước khi gọi os.remove() dọn file tải dở."},
+  {"topic":"Phần 3: File Transfer, Console UI & lanchat","q":"Chuỗi điều khiển CLEAR_LINE = \"\\r\\033[K\" trong ui_console.py có ý nghĩa gì?","options":["Xóa toàn bộ màn hình console","Đưa con trỏ về đầu dòng (\\r) và xóa từ con trỏ tới cuối dòng (ANSI \\033[K)","Đổi màu chữ sang xanh","Xuống dòng mới"],"answer":1,"explain":"Kết hợp \\r\\033[K giúp xóa sạch dòng '> chữ đang gõ' cũ trước khi in tin nhắn mới và vẽ lại dòng nhập."},
+  {"topic":"Phần 3: File Transfer, Console UI & lanchat","q":"Trên Windows, lệnh os.system(\"\") trong setup_console() nhằm mục đích gì?","options":["Xóa toàn bộ màn hình CMD","Bật hỗ trợ mã điều khiển ANSI escape (như \\033[K) trên Windows Console","Đóng các tiến trình cũ","Bật quyền Administrator"],"answer":1,"explain":"Gọi os.system(\"\") kích hoạt chế độ Virtual Terminal giúp Windows Console hiểu mã ANSI thay vì in ký tự lạ."},
+  {"topic":"Phần 3: File Transfer, Console UI & lanchat","q":"Trong read_single_key() trên Windows, khi msvcrt.getwch() trả về '\\x00' hoặc '\\xe0', code làm gì?","options":["Thoát chương trình","Gọi thêm 1 lần msvcrt.getwch() để đọc bỏ mã thứ 2 của phím mũi tên/F1–F12 và trả None","Xóa 1 ký tự trong input_buffer","Gửi ký tự đó đi"],"answer":1,"explain":"Phím đặc biệt trên Windows gồm 2 mã liên tiếp; đọc bỏ mã thứ 2 tránh in ký tự rác vào dòng nhập."},
+  {"topic":"Phần 3: File Transfer, Console UI & lanchat","q":"Trên Linux/macOS, hàm setup_console() và restore_terminal() dùng cặp thư viện nào?","options":["msvcrt và os","termios và tty (tty.setcbreak)","curses và socket","select và poll"],"answer":1,"explain":"tty.setcbreak cho phép đọc từng phím không chờ Enter; restore_terminal gọi termios.tcsetattr khi thoát để khôi phục terminal."},
+  {"topic":"Phần 3: File Transfer, Console UI & lanchat","q":"Vì sao show_message(state, line) phải bọc trong with state.screen_lock:?","options":["Để tăng tốc độ in ra màn hình","Để tránh 2 luồng nền in đan xen nhau làm hỏng dòng nhập '> ' + input_buffer","Vì Python bắt buộc mọi lệnh sys.stdout.write đều có lock","Để lưu log ra file"],"answer":1,"explain":"UDP listener, TCP receiver, File sender và main đều có thể in cùng lúc; screen_lock đảm bảo mỗi lần vẽ lại dòng là nguyên vẹn."},
+  {"topic":"Phần 3: File Transfer, Console UI & lanchat","q":"Trong dispatch_line() của lanchat.py, một dòng không bắt đầu bằng '/' được xử lý thế nào?","options":["Báo lệnh không hợp lệ","Bỏ qua không làm gì","Gọi cmd_send_text(state, raw_line) gửi như tin nhắn chat tới current_partner","Gọi cmd_list(state)"],"answer":2,"explain":"Người dùng chỉ cần gõ văn bản bình thường và nhấn Enter để gửi tin; mọi lệnh điều khiển đều bắt đầu bằng dấu '/'."},
+  {"topic":"Phần 3: File Transfer, Console UI & lanchat","q":"Thứ tự dọn dẹp đúng trong khối finally của lanchat.py khi thoát chương trình là gì?","options":["restore_terminal → đóng socket → stop_event.set()","stop_event.set() → close_all_conns(state) → đóng udp_sock và tcp_listen → restore_terminal(old_settings)","Chỉ gọi sys.exit(0)","Chỉ đóng tcp_listen"],"answer":1,"explain":"Bật stop_event trước để các luồng biết app đang thoát (không báo lỗi rác), gửi BYE/shutdown, đóng listen socket đánh thức accept/recvfrom, cuối cùng khôi phục terminal."},
+
+  {"topic":"Kiến thức socket chung","q":"Trong đồ án LAN Chat P2P, giao thức UDP và TCP được phân công như thế nào?","options":["UDP để chat, TCP để discovery","Cả UDP và TCP đều dùng để truyền file","Chỉ dùng TCP cho toàn bộ ứng dụng","UDP cho discovery/trạng thái (HELLO mỗi 3s); TCP cho chat và truyền file"],"answer":3,"explain":"UDP nhẹ và hỗ trợ broadcast, mất 1 gói điểm danh không sao; TCP tin cậy và đúng thứ tự nên phù hợp chat và truyền file."},
+  {"topic":"Kiến thức socket chung","q":"Khi sock.recv() trả về b\"\" (bytes rỗng), điều đó nghĩa là gì?","options":["Chưa có dữ liệu mới, cần chờ thêm","Lỗi mạng nghiêm trọng","Tin nhắn rỗng hợp lệ","Đầu kia đã đóng kết nối bình thường (FIN)"],"answer":3,"explain":"Trong API socket POSIX/Python, recv() trả b'' là dấu hiệu EOF: phía bên kia đã đóng chiều gửi lịch sự."},
+  {"topic":"Kiến thức socket chung","q":"Ngoại lệ ConnectionResetError xảy ra khi nào?","options":["Khi connect() hết timeout","Khi sai số cổng lúc bind()","Khi lỗi giải mã UTF-8","Khi đầu kia tắt đột ngột, crash hoặc rớt mạng (gửi RST)"],"answer":3,"explain":"ConnectionResetError là lớp con của OSError, xuất hiện khi kết nối TCP bị cắt đột ngột từ phía bên kia."},
+  {"topic":"Kiến thức socket chung","q":"Vì sao ứng dụng đạt được giao tiếp Full-Duplex (vừa gửi vừa nhận bất cứ lúc nào)?","options":["Do dùng 2 socket UDP riêng biệt","Do dùng hàm select()","Do 2 máy thay phiên nhau chờ lượt","Do tách luồng main (gửi) và luồng tcp_receiver_thread (nhận) chạy độc lập trên cùng socket TCP"],"answer":3,"explain":"Khác với sample 02_server.py (half-duplex tuần tự), việc tách luồng gửi và luồng nhận giúp 2 chiều hoạt động song song."},
+  {"topic":"Kiến thức socket chung","q":"Socket client_sock mới do listen_sock.accept() trả về có cổng local là gì?","options":["Một cổng ngẫu nhiên mới hoàn toàn","Cổng 0","Cổng 9999","Trùng cổng listen; hệ điều hành phân biệt các kết nối bằng bộ 4 (IP nguồn, port nguồn, IP đích, port đích)"],"answer":3,"explain":"Tất cả kết nối chấp nhận từ 1 listen_sock đều dùng chung cổng local đó nhưng có (IP, port) phía đối diện khác nhau."},
+  {"topic":"Kiến thức socket chung","q":"Khi đang chạy lanchat.py và mở kết nối chat với 2 người (chưa gửi file), tổng số luồng là bao nhiêu?","options":["3 luồng","4 luồng","7 luồng (1 main + 3 UDP + 1 acceptor + 2 receiver)","10 luồng"],"answer":2,"explain":"Công thức tổng quát: 1 (main) + 3 (UDP broadcaster/listener/timeout) + 1 (TCP acceptor) + k (TCP receiver). Với k=2 → 7 luồng."},
+  {"topic":"Kiến thức socket chung","q":"Hiện tượng dính gói / cắt gói trong TCP được đồ án xử lý bằng cách nào?","options":["Chuyển sang dùng UDP","Dùng time.sleep() giữa các lần gửi","Tăng kích thước buffer của recv()","Thiết kế framing: gắn header loại + độ dài byte và lặp đọc đủ số byte bằng recv_all()"],"answer":3,"explain":"Header MSG|<len>| cho biết ranh giới chính xác của mỗi thông điệp trong luồng byte liên tục của TCP."}
+]</script>
+
+<script>
+(function () {
+  // ===== TABS =====
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  var tabPanels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-tab');
+      tabBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      tabPanels.forEach(function (p) { p.classList.toggle('active', p.id === 'tab-' + id); });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // ===== CODE PART FILTER =====
+  var codeFilterBtns = document.querySelectorAll('#code-filter [data-part]');
+  var codeBlocks = document.querySelectorAll('.code-block');
+  codeFilterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var part = btn.getAttribute('data-part');
+      codeFilterBtns.forEach(function (b) { b.classList.toggle('active-filter', b === btn); });
+      codeBlocks.forEach(function (blk) {
+        blk.hidden = (part !== 'all' && blk.getAttribute('data-part') !== part);
+      });
+    });
+  });
+
+  // ===== ACCORDION + PART FILTER (Q&A) =====
+  var qaItems = document.querySelectorAll('.qa-item');
+  qaItems.forEach(function (item) {
+    item.querySelector('.qa-q').addEventListener('click', function () {
+      item.classList.toggle('open');
+    });
+  });
+  var qaFilterBtns = document.querySelectorAll('#qa-filter [data-part]');
+  qaFilterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var part = btn.getAttribute('data-part');
+      qaFilterBtns.forEach(function (b) { b.classList.toggle('active-filter', b === btn); });
+      qaItems.forEach(function (it) {
+        it.hidden = (part !== 'all' && it.getAttribute('data-part') !== part);
+      });
+    });
+  });
+  document.getElementById('qa-expand').addEventListener('click', function () {
+    qaItems.forEach(function (it) { if (!it.hidden) it.classList.add('open'); });
+  });
+  document.getElementById('qa-collapse').addEventListener('click', function () {
+    qaItems.forEach(function (it) { it.classList.remove('open'); });
+  });
+
+  // ===== QUIZ =====
+  var rawQuestions = JSON.parse(document.getElementById('qdata').textContent);
+  var filterSel = document.getElementById('topic-filter');
+  var container = document.getElementById('quiz-container');
+  var stCorrect = document.getElementById('st-correct');
+  var stWrong = document.getElementById('st-wrong');
+  var stDone = document.getElementById('st-done');
+  var stTotal = document.getElementById('st-total');
+  var progressBar = document.getElementById('progress-bar');
+
+  var topics = [];
+  rawQuestions.forEach(function (q) {
+    if (topics.indexOf(q.topic) === -1) topics.push(q.topic);
+  });
+  topics.forEach(function (t) {
+    var count = rawQuestions.filter(function (q) { return q.topic === t; }).length;
+    var opt = document.createElement('option');
+    opt.value = t;
+    opt.textContent = t + ' (' + count + ')';
+    filterSel.appendChild(opt);
+  });
+
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatInline(s) {
+    return escapeHtml(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+  }
+
+  var state = { list: [], correct: 0, wrong: 0, done: 0 };
+  var LETTERS = ['A', 'B', 'C', 'D'];
+
+  function updateScore() {
+    var total = state.list.length;
+    stCorrect.textContent = state.correct;
+    stWrong.textContent = state.wrong;
+    stDone.textContent = state.done;
+    stTotal.textContent = total;
+    progressBar.style.width = total ? Math.round((state.done / total) * 100) + '%' : '0%';
+  }
+
+  function buildQuiz(shouldShuffleQuestions) {
+    var topic = filterSel.value;
+    var filtered = topic === 'ALL'
+      ? rawQuestions.slice()
+      : rawQuestions.filter(function (q) { return q.topic === topic; });
+    if (shouldShuffleQuestions) filtered = shuffle(filtered);
+
+    state.list = filtered;
+    state.correct = 0;
+    state.wrong = 0;
+    state.done = 0;
+    updateScore();
+
+    container.innerHTML = '';
+    filtered.forEach(function (q, idx) {
+      var card = document.createElement('div');
+      card.className = 'q-card';
+
+      var meta = document.createElement('div');
+      meta.className = 'q-meta';
+      meta.innerHTML = '<span>Câu ' + (idx + 1) + ' / ' + filtered.length + '</span>' +
+                       '<span class="q-topic">' + escapeHtml(q.topic) + '</span>';
+      card.appendChild(meta);
+
+      var qt = document.createElement('div');
+      qt.className = 'q-text';
+      qt.innerHTML = formatInline(q.q);
+      card.appendChild(qt);
+
+      var mapped = q.options.map(function (text, i) {
+        return { text: text, isCorrect: i === q.answer };
+      });
+      mapped = shuffle(mapped);
+
+      var optsWrap = document.createElement('div');
+      optsWrap.className = 'opts';
+      var buttons = [];
+
+      var fb = document.createElement('div');
+      fb.className = 'q-feedback';
+
+      mapped.forEach(function (optObj, oi) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn';
+        b.innerHTML = '<span class="opt-letter">' + LETTERS[oi] + '</span>' +
+                      '<span>' + formatInline(optObj.text) + '</span>';
+        b.addEventListener('click', function () {
+          if (card.dataset.answered === '1') return;
+          card.dataset.answered = '1';
+          state.done += 1;
+
+          buttons.forEach(function (btnEl, bi) {
+            btnEl.disabled = true;
+            if (mapped[bi].isCorrect) btnEl.classList.add('correct');
+          });
+
+          if (optObj.isCorrect) {
+            state.correct += 1;
+            fb.className = 'q-feedback show ok';
+            fb.innerHTML = '<strong class="ok">✔ Đúng!</strong> ' + formatInline(q.explain);
+          } else {
+            state.wrong += 1;
+            b.classList.add('wrong');
+            fb.className = 'q-feedback show bad';
+            fb.innerHTML = '<strong class="bad">✘ Sai!</strong> ' + formatInline(q.explain);
+          }
+          updateScore();
+        });
+        buttons.push(b);
+        optsWrap.appendChild(b);
+      });
+
+      card.appendChild(optsWrap);
+      card.appendChild(fb);
+      container.appendChild(card);
+    });
+  }
+
+  filterSel.addEventListener('change', function () { buildQuiz(false); });
+  document.getElementById('btn-shuffle').addEventListener('click', function () { buildQuiz(true); });
+  document.getElementById('btn-reset').addEventListener('click', function () { buildQuiz(false); });
+
+  buildQuiz(false);
+})();
+</script>
+</body>
+</html>
